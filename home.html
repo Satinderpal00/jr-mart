@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR MART — Near State Bank of India, Guru Harsahai 152022</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Exact Flamingo Lagoon & Sunset Palette (image_c156c0.jpg) */
+      --lagoon-teal: #4CAFAE;        /* Tropical Lagoon Teal (#4CAFAE) */
+      --lagoon-teal-deep: #1E5655;   /* Deep Lagoon Teal for High-Contrast Header, Hero & Text */
+      --lagoon-teal-mid: #328887;    /* Rich Mid Teal Gradient */
+      --lagoon-glow: rgba(76, 175, 174, 0.28);
+
+      --flamingo-berry: #CE6385;     /* Vibrant Flamingo Rose (#CE6385) */
+      --flamingo-dark: #A64665;      /* Deep Flamingo Hover */
+      --flamingo-glow: rgba(206, 99, 133, 0.34);
+
+      --flamingo-pink: #EB98B4;      /* Soft Flamingo Pink (#EB98B4) */
+      --blush-pink: #F8D0D0;         /* Delicate Blush Pink (#F8D0D0) */
+      --sunset-apricot: #FCCE90;     /* Warm Sunset Apricot (#FCCE90) */
+      --vanilla-sand: #FEE7BC;       /* Luminous Vanilla Sand (#FEE7BC) */
+
+      /* Luminous Coastal Surfaces */
+      --bg: #FFFBF5;                 /* Warm Vanilla-Ivory Canvas */
+      --surface: #FFFFFF;            /* Pure White Card Surface */
+      --text: #164241;               /* Deep Lagoon Teal Primary Text */
+      --muted: #4D6E6D;              /* Muted Teal-Slate Text */
+      --border: rgba(76, 175, 174, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 25%, rgba(76, 175, 174, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 68%, rgba(254, 231, 188, 0.72) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top Live Status Strip */
+    .top-bar {
+      background: #133938;
+      color: var(--vanilla-sand);
+      font-size: 12.5px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid rgba(252, 206, 144, 0.22);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--sunset-apricot);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulseWarm 2s infinite;
+    }
+    @keyframes pulseWarm {
+      0% { box-shadow: 0 0 0 0 rgba(252, 206, 144, 0.8); }
+      70% { box-shadow: 0 0 0 7px rgba(252, 206, 144, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(252, 206, 144, 0); }
+    }
+
+    /* Sticky Glass Lagoon Header */
+    header {
+      background: rgba(30, 86, 85, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(254, 231, 188, 0.22);
+      transition: all 0.25s ease;
+    }
+    header.scrolled {
+      padding: 10px 5%;
+      border-bottom-color: var(--flamingo-berry);
+      box-shadow: 0 10px 30px rgba(22, 66, 65, 0.35);
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--flamingo-berry), var(--flamingo-pink));
+      color: #FFFFFF;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 18px;
+      box-shadow: 0 4px 12px var(--flamingo-glow);
+    }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a {
+      color: var(--vanilla-sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #FFFFFF; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .cart-trigger {
+      background: rgba(254, 231, 188, 0.14);
+      border: 1px solid rgba(252, 206, 144, 0.4);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+    .cart-trigger:hover { background: rgba(206, 99, 133, 0.3); border-color: var(--flamingo-pink); }
+    .cart-count {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .login-trigger {
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7999);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--flamingo-glow);
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .login-trigger:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .logout-btn {
+      background: rgba(254, 231, 188, 0.14);
+      color: var(--vanilla-sand);
+      border: 1px solid rgba(252, 206, 144, 0.35);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .logout-btn:hover { background: var(--flamingo-dark); color: #FFFFFF; }
+
+    /* Tropical Lagoon Teal & Flamingo Sunset Hero Section */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(206, 99, 133, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 18% 86%, rgba(252, 206, 144, 0.26) 0%, transparent 50%),
+        linear-gradient(135deg, var(--lagoon-teal-deep) 0%, var(--lagoon-teal-mid) 54%, var(--lagoon-teal) 100%);
+      color: #FFFFFF;
+      padding: 78px 5% 86px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 4px solid var(--flamingo-berry);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 208, 208, 0.2) 0%, transparent 70%);
+      top: -110px;
+      left: -90px;
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(248, 208, 208, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--flamingo-pink);
+      color: var(--vanilla-sand);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.4vw, 50px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--blush-pink), var(--sunset-apricot), var(--vanilla-sand));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 16.5px;
+      color: var(--vanilla-sand);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 8px 24px var(--flamingo-glow);
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(254, 231, 188, 0.14);
+      color: #FFFFFF;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--sunset-apricot);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(254, 231, 188, 0.25); border-color: #FFFFFF; }
+
+    /* Frosted Lagoon Glass Specials Card */
+    .hero-card {
+      background: rgba(22, 66, 65, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(252, 206, 144, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(15, 48, 47, 0.45);
+    }
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(252, 206, 144, 0.24);
+    }
+    .flash-tag {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .deal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(252, 206, 144, 0.15);
+    }
+    .deal-item:last-child { border-bottom: none; }
+    .deal-item strong { display: block; font-size: 14.5px; color: #FFFFFF; }
+    .deal-item small { color: var(--vanilla-sand); font-size: 12.5px; }
+    .deal-price {
+      background: rgba(252, 206, 144, 0.2);
+      color: var(--vanilla-sand);
+      border: 1px solid var(--sunset-apricot);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Sections */
+    section { padding: 68px 5%; max-width: 1340px; margin: 0 auto; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-header h2 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: var(--lagoon-teal-deep); }
+    .section-header p { color: var(--muted); font-size: 15px; }
+
+    /* Search & Filter Toolbar */
+    .app-toolbar {
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px var(--lagoon-glow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .search-box { flex: 1 1 260px; position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--lagoon-teal-deep);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--lagoon-teal); background: #FFFFFF; }
+    .search-box span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(254, 231, 188, 0.55);
+      color: var(--lagoon-teal-deep);
+      border: 1px solid var(--sunset-apricot);
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pill-btn:hover { background: var(--vanilla-sand); }
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border-color: var(--lagoon-teal-deep);
+    }
+
+    /* Product Cards */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+    }
+    .prod-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px var(--lagoon-glow);
+      border-color: var(--lagoon-teal);
+    }
+    .prod-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge-flamingo { background: rgba(248, 208, 208, 0.55); color: var(--flamingo-dark); border: 1px solid var(--flamingo-pink); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; }
+    .badge-apricot { background: rgba(254, 231, 188, 0.75); color: var(--lagoon-teal-deep); border: 1px solid var(--sunset-apricot); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .prod-icon { font-size: 32px; margin-bottom: 8px; }
+    .prod-title { font-size: 16.5px; font-weight: 800; color: var(--lagoon-teal-deep); margin-bottom: 4px; }
+    .prod-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .prod-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 20px; font-weight: 900; color: var(--lagoon-teal-deep); }
+    .price small { font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 500; margin-left: 4px; }
+    .add-btn {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-btn:hover { background: linear-gradient(135deg, var(--flamingo-berry), #DF7898); }
+
+    /* Combos & Departments */
+    .combo-grid, .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .combo-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--flamingo-berry);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(76, 175, 174, 0.08);
+    }
+    .bento-card {
+      background: linear-gradient(145deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      padding: 24px;
+      border-radius: var(--radius);
+      border-bottom: 4px solid var(--flamingo-berry);
+      box-shadow: 0 10px 24px var(--lagoon-glow);
+      transition: transform 0.25s ease;
+    }
+    .bento-card:hover { transform: translateY(-4px); }
+    .bento-card span { font-size: 30px; display: block; margin-bottom: 10px; }
+    .bento-card p { color: var(--vanilla-sand); font-size: 14px; margin-top: 6px; }
+
+    /* Clean Neutral Login Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 66, 65, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+    .modal-overlay.open { display: flex; }
+    .login-modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(22, 66, 65, 0.45);
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-head {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+    .modal-body { padding: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--lagoon-teal-deep); }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--lagoon-teal); background: #FFFFFF; }
+    .login-banner-alert {
+      background: rgba(248, 208, 208, 0.55);
+      color: var(--flamingo-dark);
+      border: 1px solid var(--flamingo-pink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Slide-Out Order Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 66, 65, 0.55);
+      z-index: 1100;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .order-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100vh;
+      background: var(--surface);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 40px rgba(22, 66, 65, 0.25);
+      transition: right 0.3s ease;
+    }
+    .order-drawer.open { right: 0; }
+    .drawer-head {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .drawer-body { flex: 1; padding: 20px; overflow-y: auto; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .drawer-foot { padding: 20px; border-top: 1px solid var(--border); background: var(--bg); }
+    .wa-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .wa-btn:hover { filter: brightness(1.07); }
+    .wa-btn.locked { background: var(--lagoon-teal-deep); }
+    .login-lock-note {
+      background: rgba(248, 208, 208, 0.55);
+      color: var(--flamingo-dark);
+      border: 1px solid var(--flamingo-pink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid var(--flamingo-berry);
+      box-shadow: 0 12px 30px rgba(22, 66, 65, 0.35);
+      z-index: 2500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Info Strip & Footer */
+    .info-strip {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      padding: 52px 5%;
+      border-top: 4px solid var(--flamingo-berry);
+    }
+    .info-grid {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .info-grid h3 { color: var(--sunset-apricot); margin-bottom: 8px; font-size: 18px; }
+    .info-grid p { color: var(--vanilla-sand); font-size: 14.5px; }
+
+    footer {
+      background: #133938;
+      color: var(--vanilla-sand);
+      text-align: center;
+      padding: 20px 5%;
+      font-size: 13.5px;
+      border-top: 1px solid rgba(252, 206, 144, 0.16);
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 52px 5%; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Status Top Strip -->
+  <div class="top-bar">
+    <span><span class="status-dot"></span><strong>Store Open Now</strong> — JR MART, Near State Bank of India, Guru Harsahai 152022</span>
+    <span>🕒 Hours: <strong>8:00 AM – 9:30 PM</strong></span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="navbar">
+    <a href="#" class="logo"><span class="logo-badge">JR</span> MART</a>
+    <nav>
+      <a href="#catalog">Shop Catalog</a>
+      <a href="#combos">Rashan Combos</a>
+      <a href="#departments">Departments</a>
+      <a href="#visit">Location</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-trigger" onclick="toggleDrawer(true)">
+        🛒 List <span class="cart-count" id="cartBadge">0</span>
+      </button>
+      <button class="login-trigger" id="authBtn" onclick="openLoginModal(false)">Sign In</button>
+      <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div>
+      <div class="hero-pill">⚡ Near State Bank of India • Guru Harsahai 152022</div>
+      <h1>Fresh Groceries &amp; Daily Staples at <span>Honest Prices</span></h1>
+      <p>Browse live in-store offers, build your grocery list, and sign in with your Gmail to place your order or open your account.</p>
+      <div class="hero-btns">
+        <a href="#catalog" class="btn-primary">Browse Store Catalog</a>
+        <a href="#visit" class="btn-ghost">Store Location &amp; Timings</a>
+      </div>
+    </div>
+
+    <!-- Live Counter Specials -->
+    <div class="hero-card">
+      <div class="hero-card-top">
+        <span style="font-weight:800; color:#FFFFFF;">🔥 Today's Counter Specials</span>
+        <span class="flash-tag">Best Price</span>
+      </div>
+      <div class="deal-item">
+        <div><strong>Aashirvaad Shudh Chakki Atta</strong><small>10 kg Family Pack</small></div>
+        <span class="deal-price">₹440</span>
+      </div>
+      <div class="deal-item">
+        <div><strong>Fortune Kachi Ghani Mustard Oil</strong><small>1 Litre Pouch</small></div>
+        <span class="deal-price">₹155</span>
+      </div>
+      <div class="deal-item">
+        <div><strong>Premium Aged Basmati Rice</strong><small>5 kg Value Bag</small></div>
+        <span class="deal-price">₹480</span>
+      </div>
+      <div class="deal-item">
+        <div><strong>Monthly Family Rashan Pack</strong><small>Atta, Dal, Rice, Oil, Sugar &amp; Tea</small></div>
+        <span class="deal-price">Save ₹160</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Store Catalog -->
+  <section id="catalog">
+    <div class="section-header">
+      <div>
+        <h2>Store Catalog &amp; Daily Rates</h2>
+        <p>Browse items freely — sign in when you are ready to place your order.</p>
+      </div>
+    </div>
+
+    <div class="app-toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search atta, rice, oil, ghee, butter, soap..." onkeyup="renderProducts()" />
+      </div>
+      <div class="filter-pills">
+        <button class="pill-btn active" onclick="setCategory('all', this)">All Items</button>
+        <button class="pill-btn" onclick="setCategory('staples', this)">Atta &amp; Rice</button>
+        <button class="pill-btn" onclick="setCategory('oils', this)">Oils &amp; Ghee</button>
+        <button class="pill-btn" onclick="setCategory('dairy', this)">Dairy &amp; Fresh</button>
+        <button class="pill-btn" onclick="setCategory('home', this)">Household</button>
+      </div>
+    </div>
+
+    <div class="prod-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Monthly Rashan Combo Packs -->
+  <section id="combos" style="padding-top: 10px;">
+    <div class="section-header">
+      <div>
+        <h2>Monthly Rashan Combo Packs</h2>
+        <p>Pre-packed household essentials with extra bundle savings.</p>
+      </div>
+    </div>
+    <div class="combo-grid">
+      <div class="combo-card">
+        <div>
+          <span class="badge-flamingo">Save ₹95</span>
+          <h3 style="margin:12px 0 6px; font-size:19px;">Starter Kitchen Pack</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">5kg Chakki Atta, 2kg Basmati Rice, 1L Mustard Oil, 1kg Toor Dal, 1kg Sugar &amp; Tata Salt.</p>
+        </div>
+        <div class="prod-footer">
+          <div class="price">₹699 <small>₹794</small></div>
+          <button class="add-btn" onclick="addCustomCombo('Starter Kitchen Pack', 699)">+ Add Pack</button>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div>
+          <span class="badge-flamingo">Most Popular • Save ₹160</span>
+          <h3 style="margin:12px 0 6px; font-size:19px;">Full Family Monthly Rashan</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">10kg Chakki Atta, 5kg Basmati Rice, 2L Mustard Oil, 3kg Mixed Dals, 5kg Sugar, Tea &amp; Spices.</p>
+        </div>
+        <div class="prod-footer">
+          <div class="price">₹1,490 <small>₹1,650</small></div>
+          <button class="add-btn" onclick="addCustomCombo('Full Family Monthly Rashan', 1490)">+ Add Pack</button>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div>
+          <span class="badge-flamingo">Save ₹75</span>
+          <h3 style="margin:12px 0 6px; font-size:19px;">Home &amp; Hygiene Care Box</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">3kg Detergent Powder, Dishwash Gel, Floor Cleaner, 4 Bath Soaps &amp; Toothpaste Pack.</p>
+        </div>
+        <div class="prod-footer">
+          <div class="price">₹585 <small>₹660</small></div>
+          <button class="add-btn" onclick="addCustomCombo('Home & Hygiene Care Box', 585)">+ Add Pack</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Departments -->
+  <section id="departments" style="padding-top: 10px;">
+    <div class="section-header">
+      <div>
+        <h2>Shop by Department</h2>
+        <p>Everything under one roof at JR MART, Near State Bank of India, Guru Harsahai.</p>
+      </div>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card">
+        <span>🥬</span>
+        <h3>Fresh Farm Produce &amp; Dairy</h3>
+        <p>Morning arrivals of seasonal vegetables, fruits, fresh paneer, milk, curd, and butter.</p>
+      </div>
+      <div class="bento-card">
+        <span>🌾</span>
+        <h3>Atta, Rice &amp; Pulses</h3>
+        <p>Chakki fresh atta, aged basmati rice, unpolished dals, besan, and whole spices.</p>
+      </div>
+      <div class="bento-card">
+        <span>🫙</span>
+        <h3>Cooking Oils &amp; Desi Ghee</h3>
+        <p>Pure desi ghee, kachi ghani mustard oil, refined oils, and cold-pressed cooking oils.</p>
+      </div>
+      <div class="bento-card">
+        <span>🧴</span>
+        <h3>Home &amp; Personal Care</h3>
+        <p>Detergents, cleaners, bath &amp; skin essentials, and everyday household utilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Location & Hours -->
+  <div id="visit" class="info-strip">
+    <div class="info-grid">
+      <div>
+        <h3>📍 Store Address</h3>
+        <p><strong>JR MART</strong><br>Near State Bank of India,<br>Guru Harsahai, Punjab — 152022</p>
+      </div>
+      <div>
+        <h3>🕒 Opening Hours</h3>
+        <p>Monday – Sunday: 8:00 AM to 9:30 PM<br>Open all 7 days for your convenience</p>
+      </div>
+      <div>
+        <h3>💳 Easy Billing &amp; Verified Orders</h3>
+        <p>Instant barcode billing, Cash &amp; UPI QR payments, and quick WhatsApp order pickup.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 <strong>JR MART</strong> — Near State Bank of India, Guru Harsahai 152022. All rights reserved.
+  </footer>
+
+  <!-- Clean Neutral Login Popup -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="login-modal">
+      <div class="modal-head">
+        <div>
+          <h3>Sign In to JR MART</h3>
+          <p style="font-size:12.5px; color:var(--vanilla-sand); margin-top:2px;">Use your Gmail address to continue</p>
+        </div>
+        <button onclick="closeLoginModal()" style="background:rgba(255,255,255,0.14);border:none;color:#FFFFFF;width:32px;height:32px;border-radius:8px;cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="login-banner-alert" id="orderRequiredNotice">
+          Please sign in with your Gmail to place your order.
+        </div>
+        <div class="login-banner-alert" id="loginErrorBox"></div>
+
+        <form onsubmit="handleGmailLogin(event)">
+          <div class="form-group">
+            <label for="loginName">Full Name</label>
+            <input type="text" id="loginName" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginEmail">Gmail Address</label>
+            <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Order List Drawer -->
+  <div class="drawer-backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="order-drawer" id="orderDrawer">
+    <div class="drawer-head">
+      <strong>🛒 Your Order List</strong>
+      <button onclick="toggleDrawer(false)" style="background:rgba(255,255,255,0.14);border:none;color:#FFFFFF;width:32px;height:32px;border-radius:8px;cursor:pointer;">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div id="loginLockBox" class="login-lock-note">
+        Sign in required before placing an order
+      </div>
+      <div id="orderRoleTag" style="font-size:12.5px; color:var(--muted); margin-bottom:8px; display:none;"></div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin-bottom:14px;">
+        <span>Estimated Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="wa-btn" id="placeOrderBtn" onclick="handlePlaceOrder()">Sign In to Place Order</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Aashirvaad Chakki Atta (10 kg)", cat: "staples", price: 440, mrp: 485, tag: "Best Seller", icon: "🌾", desc: "100% whole wheat sharbati chakki atta." },
+      { id: 2, name: "Fortune Mustard Oil (1 L)", cat: "oils", price: 155, mrp: 175, tag: "Hot Deal", icon: "🫙", desc: "Pure kachi ghani cold-pressed mustard oil." },
+      { id: 3, name: "Premium Basmati Rice (5 kg)", cat: "staples", price: 480, mrp: 540, tag: "Value Pack", icon: "🍚", desc: "Extra-long aged aromatic basmati grains." },
+      { id: 4, name: "Amul Pasteurised Butter (500g)", cat: "dairy", price: 275, mrp: 285, tag: "Fresh Stock", icon: "🧈", desc: "Chilled dairy counter — fresh morning batch." },
+      { id: 5, name: "Tata Salt Iodized (1 kg)", cat: "staples", price: 26, mrp: 28, tag: "Daily Need", icon: "🧂", desc: "Vacuum evaporated pure iodized salt." },
+      { id: 6, name: "Refined Crystal Sugar (5 kg)", cat: "staples", price: 225, mrp: 245, tag: "Offer", icon: "🍬", desc: "Clean, sulphur-free white crystal sugar." },
+      { id: 7, name: "Verka Pure Desi Ghee (1 L)", cat: "dairy", price: 610, mrp: 650, tag: "Punjab Fresh", icon: "🥛", desc: "Rich aromatic pure cow & buffalo ghee." },
+      { id: 8, name: "Surf Excel Easy Wash (3 kg)", cat: "home", price: 365, mrp: 410, tag: "Save ₹45", icon: "🧴", desc: "Superfine stain-removal detergent powder." }
+    ];
+
+    /* Gmail Permission Registry (Auto-matches Gmail ID -> Role Interface) */
+    const DEFAULT_ROLE_PERMISSIONS = {
+      "satinderpal.owner@gmail.com": { role: "admin", name: "Satinder Pal", password: "" },
+      "manager.jrmart@gmail.com": { role: "manager", name: "Store Manager", password: "" },
+      "amit.jrmart@gmail.com": { role: "staff", name: "Amit", password: "" },
+      "kunal.jrmart@gmail.com": { role: "staff", name: "Kunal", password: "" },
+      "mehak.jrmart@gmail.com": { role: "staff", name: "Mehak", password: "" },
+      "aman.jrmart@gmail.com": { role: "staff", name: "Aman", password: "" },
+      "kajal.jrmart@gmail.com": { role: "staff", name: "Kajal", password: "" },
+      "harman.jrmart@gmail.com": { role: "staff", name: "Harman", password: "" }
+    };
+
+    function getRolePermissions() {
+      const saved = JSON.parse(localStorage.getItem("jr_mart_permissions") || "null");
+      return saved ? { ...DEFAULT_ROLE_PERMISSIONS, ...saved } : DEFAULT_ROLE_PERMISSIONS;
+    }
+
+    let activeCategory = "all";
+    let pendingOrderAfterLogin = false;
+    let cart = JSON.parse(localStorage.getItem("jr_mart_cart") || "[]");
+    let currentUser = JSON.parse(localStorage.getItem("jr_mart_user") || "null");
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUCTS.filter(p =>
+        (activeCategory === "all" || p.cat === activeCategory) &&
+        (p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query))
+      );
+
+      grid.innerHTML = filtered.length ? filtered.map(p => `
+        <div class="prod-card">
+          <div>
+            <div class="prod-badges">
+              <span class="badge-flamingo">${p.tag}</span>
+              <span class="badge-apricot">${p.cat.toUpperCase()}</span>
+            </div>
+            <div class="prod-icon">${p.icon}</div>
+            <div class="prod-title">${p.name}</div>
+            <div class="prod-desc">${p.desc}</div>
+          </div>
+          <div class="prod-footer">
+            <div class="price">₹${p.price} <small>₹${p.mrp}</small></div>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px;">No items matched "${query}".</p>`;
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function saveCart() {
+      localStorage.setItem("jr_mart_cart", JSON.stringify(cart));
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+      updateCartUI();
+      showToast(`Added "${item.name}"`);
+    }
+
+    function addCustomCombo(name, price) {
+      const existing = cart.find(c => c.name === name);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: Date.now(), name, price, qty: 1 });
+      saveCart();
+      updateCartUI();
+      showToast(`Added "${name}"`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+
+      const lockBox = document.getElementById("loginLockBox");
+      const roleTag = document.getElementById("orderRoleTag");
+      const orderBtn = document.getElementById("placeOrderBtn");
+
+      if (currentUser) {
+        lockBox.style.display = "none";
+        roleTag.style.display = "block";
+        roleTag.innerHTML = `Signed in: <strong>${currentUser.name}</strong> (${currentUser.email})`;
+        orderBtn.textContent = "📲 Place Order on WhatsApp";
+        orderBtn.classList.remove("locked");
+      } else {
+        lockBox.style.display = "block";
+        roleTag.style.display = "none";
+        orderBtn.textContent = "Sign In to Place Order";
+        orderBtn.classList.add("locked");
+      }
+
+      const container = document.getElementById("cartItems");
+      container.innerHTML = cart.length ? cart.map(item => `
+        <div class="cart-row">
+          <div>
+            <strong style="font-size:14px;">${item.name}</strong><br>
+            <small style="color:var(--muted);">₹${item.price} × ${item.qty} = <strong>₹${item.price * item.qty}</strong></small>
+          </div>
+          <button onclick="removeFromCart(${item.id})" style="background:rgba(248, 208, 208, 0.55); color:var(--flamingo-dark); border:1px solid var(--flamingo-pink); padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">Remove</button>
+        </div>
+      `).join("") : `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your list is empty. Tap <strong>+ Add</strong> on any item.</p>`;
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("orderDrawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    /* Enforce Login Before Placing Order */
+    function handlePlaceOrder() {
+      if (!cart.length) {
+        return showToast("Please add at least 1 item to your list first!");
+      }
+      if (!currentUser) {
+        toggleDrawer(false);
+        openLoginModal(true);
+        return;
+      }
+      submitWhatsAppOrder();
+    }
+
+    function submitWhatsAppOrder() {
+      const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("%0A");
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const who = `${currentUser.name} (${currentUser.email})`;
+      const msg = `Hello JR MART (Near State Bank of India, Guru Harsahai 152022),%0A*Order By:* ${who}%0A%0A${lines}%0A%0A*Estimated Total: ₹${total}*`;
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    /* Clean Neutral Login Modal */
+    function openLoginModal(fromOrder = false) {
+      pendingOrderAfterLogin = fromOrder;
+      document.getElementById("orderRequiredNotice").style.display = fromOrder ? "block" : "none";
+      document.getElementById("loginErrorBox").style.display = "none";
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+      pendingOrderAfterLogin = false;
+    }
+
+    function handleGmailLogin(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value.trim();
+      const errBox = document.getElementById("loginErrorBox");
+
+      if (!email.endsWith("@gmail.com")) {
+        errBox.textContent = "Please enter a valid @gmail.com address.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      const permissions = getRolePermissions();
+      const matched = permissions[email];
+
+      let assignedRole = "customer";
+      let displayName = nameInput;
+
+      if (matched) {
+        if (matched.password && matched.password !== password) {
+          errBox.textContent = "Incorrect password for this account.";
+          errBox.style.display = "block";
+          return;
+        }
+        assignedRole = matched.role;
+        displayName = matched.name || nameInput;
+      }
+
+      currentUser = {
+        name: displayName,
+        email: email,
+        role: assignedRole,
+        loginTime: new Date().toLocaleTimeString()
+      };
+      localStorage.setItem("jr_mart_user", JSON.stringify(currentUser));
+
+      updateAuthHeader();
+      updateCartUI();
+
+      const wasOrdering = pendingOrderAfterLogin;
+      closeLoginModal();
+      showToast(`Welcome, ${displayName}!`);
+
+      if (wasOrdering && cart.length > 0) {
+        toggleDrawer(true);
+        submitWhatsAppOrder();
+      } else {
+        window.location.href = `portal.html?role=${assignedRole}`;
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("jr_mart_user");
+      currentUser = null;
+      updateAuthHeader();
+      updateCartUI();
+      showToast("Signed out");
+    }
+
+    function updateAuthHeader() {
+      const btn = document.getElementById("authBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (currentUser) {
+        btn.textContent = `👤 ${currentUser.name} ↗`;
+        btn.onclick = () => window.location.href = `portal.html?role=${currentUser.role}`;
+        logoutBtn.style.display = "inline-block";
+      } else {
+        btn.textContent = "Sign In";
+        btn.onclick = () => openLoginModal(false);
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    updateAuthHeader();
+    updateCartUI();
+    renderProducts();
+  </script>
+</body>
+</html>
