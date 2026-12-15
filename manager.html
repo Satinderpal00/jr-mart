@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Operations & POS — JR MART | Near State Bank of India, Guru Harsahai 152022</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Flamingo Lagoon Teal & Sunset Berry Palette */
+      --lagoon-teal: #4CAFAE;
+      --lagoon-teal-deep: #1E5655;
+      --lagoon-teal-mid: #328887;
+      --lagoon-glow: rgba(76, 175, 174, 0.24);
+      --flamingo-berry: #CE6385;
+      --flamingo-dark: #A64665;
+      --flamingo-glow: rgba(206, 99, 133, 0.32);
+      --flamingo-pink: #EB98B4;
+      --blush-pink: #F8D0D0;
+      --sunset-apricot: #FCCE90;
+      --vanilla-sand: #FEE7BC;
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --text: #164241;
+      --muted: #4D6E6D;
+      --border: rgba(76, 175, 174, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(76, 175, 174, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 75%, rgba(254, 231, 188, 0.65) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top Strip */
+    .top-bar {
+      background: #133938;
+      color: var(--vanilla-sand);
+      font-size: 12.5px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(30, 86, 85, 0.96);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--flamingo-berry), var(--flamingo-pink));
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-outline {
+      background: rgba(254, 231, 188, 0.14);
+      border: 1px solid rgba(252, 206, 144, 0.4);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(254, 231, 188, 0.25); }
+    .btn-logout {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--flamingo-dark); }
+
+    /* Manager Banner */
+    .mgr-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(206, 99, 133, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, var(--lagoon-teal-deep) 0%, var(--lagoon-teal-mid) 58%, var(--lagoon-teal) 100%);
+      color: #FFFFFF;
+      padding: 34px 5%;
+      border-bottom: 4px solid var(--sunset-apricot);
+    }
+    .banner-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .role-pill {
+      display: inline-block;
+      background: rgba(254, 231, 188, 0.18);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--vanilla-sand);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .banner-inner h1 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; }
+    .banner-inner p { color: var(--vanilla-sand); font-size: 14px; margin-top: 3px; }
+
+    /* Container & Tabs */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 5% 64px;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--lagoon-teal-deep);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border-color: var(--lagoon-teal-deep);
+      box-shadow: 0 6px 16px var(--lagoon-glow);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lagoon-teal);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px var(--lagoon-glow);
+    }
+    .kpi-card.berry { border-top-color: var(--flamingo-berry); }
+    .kpi-card.apricot { border-top-color: #E09F3E; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 25px; font-weight: 900; color: var(--lagoon-teal-deep); margin: 5px 0 3px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* POS & Workspace Grids */
+    .pos-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 22px rgba(30, 86, 85, 0.06);
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { font-size: 18.5px; font-weight: 800; color: var(--lagoon-teal-deep); }
+
+    /* POS Item Tiles */
+    .pos-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .pos-search:focus { border-color: var(--lagoon-teal); background: #FFFFFF; }
+    .pos-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .pos-tile {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .pos-tile:hover {
+      border-color: var(--flamingo-berry);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px var(--lagoon-glow);
+    }
+    .pos-tile strong { display: block; font-size: 13.5px; color: var(--lagoon-teal-deep); margin: 4px 0; }
+    .pos-tile span { font-size: 14px; font-weight: 900; color: var(--flamingo-dark); }
+
+    /* Receipt / Active Bill */
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .qty-mini {
+      background: var(--vanilla-sand);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--lagoon-teal-deep);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      margin-top: 5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--flamingo-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Tables & Status Badges */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 10px;
+      background: rgba(254, 231, 188, 0.55);
+      color: var(--lagoon-teal-deep);
+      font-weight: 800;
+      border-bottom: 2px solid var(--border);
+    }
+    td { padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    .badge-ok { background: rgba(76, 175, 174, 0.18); color: var(--lagoon-teal-deep); font-weight: 800; font-size: 11px; padding: 3px 9px; border-radius: 99px; }
+    .badge-warn { background: rgba(252, 206, 144, 0.55); color: #7A4B00; font-weight: 800; font-size: 11px; padding: 3px 9px; border-radius: 99px; }
+    .badge-low { background: rgba(248, 208, 208, 0.7); color: var(--flamingo-dark); font-weight: 800; font-size: 11px; padding: 3px 9px; border-radius: 99px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid var(--flamingo-berry);
+      z-index: 2500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .pos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>📋 <strong>Store Operations &amp; POS</strong> — JR MART, Near State Bank of India, Guru Harsahai 152022</span>
+    <span>Counter Shift: <strong>8:00 AM – 9:30 PM</strong></span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo"><span class="logo-badge">JR</span> MANAGER</a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline">← Storefront</a>
+      <button class="btn-logout" onclick="logoutManager()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="mgr-banner">
+    <div class="banner-inner">
+      <div>
+        <div class="role-pill">📋 Floor &amp; Counter Manager</div>
+        <h1 id="mgrGreeting">Welcome, Manager</h1>
+        <p id="mgrEmail">JR MART • Near State Bank of India, Guru Harsahai, Punjab 152022</p>
+      </div>
+      <div>
+        <button class="btn-primary" onclick="sendDailyClosing()">📲 Send Day Closing Report to Owner</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Today's Counter KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Today's Counter Sales</div>
+        <div class="kpi-value" id="kpiTodaySales">₹28,450</div>
+        <div class="kpi-sub" id="kpiBillCount">42 Bills Processed</div>
+      </div>
+      <div class="kpi-card apricot">
+        <div class="kpi-label">Cash vs UPI Split</div>
+        <div class="kpi-value" id="kpiSplit">₹11,200 / ₹17,250</div>
+        <div class="kpi-sub">Cash Drawer • UPI QR Scan</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Staff On Duty Today</div>
+        <div class="kpi-value" id="kpiStaffDuty">5 / 6</div>
+        <div class="kpi-sub">Live floor attendance</div>
+      </div>
+      <div class="kpi-card berry">
+        <div class="kpi-label">Low Stock Alerts</div>
+        <div class="kpi-value" id="kpiLowStock">2 Items</div>
+        <div class="kpi-sub">Needs refill from godown</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchMgrTab('pos', this)">🧾 Counter POS Billing</button>
+      <button class="tab-btn" onclick="switchMgrTab('staff', this)">👥 Staff Shift Monitor</button>
+      <button class="tab-btn" onclick="switchMgrTab('stock', this)">📦 Stock Inward &amp; Alerts</button>
+    </div>
+
+    <!-- TAB 1: COUNTER POS BILLING -->
+    <div id="tab-pos">
+      <div class="pos-grid">
+        <!-- Left: Quick Tap Items -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>⚡ Quick Counter Items</h2>
+            <span style="font-size:12px; color:var(--muted);">Tap item to add to bill</span>
+          </div>
+          <input type="text" class="pos-search" id="posSearch" placeholder="Search item name or scan code..." onkeyup="renderPosTiles()" />
+          <div class="pos-items" id="posTilesGrid"></div>
+        </div>
+
+        <!-- Right: Active Customer Receipt -->
+        <div class="panel" style="border-top: 4px solid var(--flamingo-berry);">
+          <div class="panel-head">
+            <h2>🧾 Active Counter Bill</h2>
+            <button onclick="clearBill()" style="background:none; border:none; color:var(--flamingo-dark); font-size:12.5px; font-weight:700; cursor:pointer;">Clear</button>
+          </div>
+
+          <div id="billItemsBox"></div>
+
+          <div style="margin-top:14px;">
+            <label style="font-size:12px; font-weight:700; color:var(--lagoon-teal-deep);">Customer Name / Phone (Optional)</label>
+            <input type="text" id="billCustomer" class="field-input" placeholder="Walk-in Customer" />
+
+            <label style="font-size:12px; font-weight:700; color:var(--lagoon-teal-deep);">Payment Method</label>
+            <select id="billPayMode" class="field-input">
+              <option value="UPI">📱 UPI / QR Scan</option>
+              <option value="Cash">💵 Cash Payment</option>
+            </select>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:19px; padding-top:10px; border-top:2px solid var(--border); margin-bottom:14px;">
+            <span>Grand Total</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+
+          <button class="btn-primary" style="width:100%;" onclick="completePosSale()">✅ Complete Bill &amp; Download Receipt</button>
+        </div>
+      </div>
+
+      <!-- Recent Counter Bills -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🕒 Recent Counter Bills Today</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bill No.</th>
+                <th>Time</th>
+                <th>Customer</th>
+                <th>Payment</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="recentBillsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LIVE STAFF SHIFT MONITOR -->
+    <div id="tab-staff" style="display:none;">
+      <div class="panel" style="border-top: 4px solid var(--lagoon-teal);">
+        <div class="panel-head">
+          <h2>👥 Today's Staff Shift &amp; Attendance Override</h2>
+          <span style="font-size:12.5px; color:var(--muted);">JR MART Floor Team</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff Name</th>
+                <th>Department</th>
+                <th>Check-In Time</th>
+                <th>Status</th>
+                <th>Manager Override</th>
+              </tr>
+            </thead>
+            <tbody id="shiftMonitorBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STOCK INWARD & LOW STOCK ALERTS -->
+    <div id="tab-stock" style="display:none;">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>📦 Store Inventory &amp; Quick Stock Inward</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Aisle</th>
+                <th>Available Stock</th>
+                <th>Status</th>
+                <th>Add Stock Inward</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    // Verify Manager (or Admin) Session
+    const currentUser = JSON.parse(localStorage.getItem("jr_mart_user") || "null");
+    if (!currentUser || (currentUser.role !== "manager" && currentUser.role !== "admin")) {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("mgrGreeting").textContent = `Welcome, ${currentUser.name}`;
+    document.getElementById("mgrEmail").textContent = `${currentUser.email} • JR MART, Near State Bank of India, Guru Harsahai 152022`;
+
+    /* 1. Counter POS Billing State */
+    const POS_CATALOG = [
+      { id: 1, name: "Aashirvaad Atta 10kg", price: 440, icon: "🌾" },
+      { id: 2, name: "Fortune Mustard Oil 1L", price: 155, icon: "🫙" },
+      { id: 3, name: "Basmati Rice 5kg", price: 480, icon: "🍚" },
+      { id: 4, name: "Amul Butter 500g", price: 275, icon: "🧈" },
+      { id: 5, name: "Tata Salt 1kg", price: 26, icon: "🧂" },
+      { id: 6, name: "Refined Sugar 5kg", price: 225, icon: "🍬" },
+      { id: 7, name: "Verka Desi Ghee 1L", price: 610, icon: "🥛" },
+      { id: 8, name: "Surf Excel 3kg", price: 365, icon: "🧴" },
+      { id: 9, name: "Toor Dal 1kg", price: 145, icon: "🫘" },
+      { id: 10, name: "Brooke Bond Red Label 500g", price: 260, icon: "🍵" }
+    ];
+
+    let activeBill = [];
+    let dailyCash = 11200;
+    let dailyUpi = 17250;
+    let billCount = 42;
+    let recentBills = [
+      { no: "POS-1042", time: "03:18 PM", customer: "Walk-in", mode: "UPI", total: 895 },
+      { no: "POS-1041", time: "02:54 PM", customer: "Harpreet Singh", mode: "Cash", total: 1440 }
+    ];
+
+    function renderPosTiles() {
+      const q = document.getElementById("posSearch").value.toLowerCase();
+      const filtered = POS_CATALOG.filter(i => i.name.toLowerCase().includes(q));
+      document.getElementById("posTilesGrid").innerHTML = filtered.map(item => `
+        <button class="pos-tile" onclick="addPosItem(${item.id})">
+          <div style="font-size:24px;">${item.icon}</div>
+          <strong>${item.name}</strong>
+          <span>₹${item.price}</span>
+        </button>
+      `).join("");
+    }
+
+    function addPosItem(id) {
+      const item = POS_CATALOG.find(i => i.id === id);
+      const found = activeBill.find(b => b.id === id);
+      if (found) found.qty += 1;
+      else activeBill.push({ ...item, qty: 1 });
+      renderBill();
+    }
+
+    function changeBillQty(id, delta) {
+      const found = activeBill.find(b => b.id === id);
+      if (!found) return;
+      found.qty += delta;
+      if (found.qty <= 0) activeBill = activeBill.filter(b => b.id !== id);
+      renderBill();
+    }
+
+    function clearBill() {
+      activeBill = [];
+      renderBill();
+    }
+
+    function renderBill() {
+      const box = document.getElementById("billItemsBox");
+      const total = activeBill.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("billGrandTotal").textContent = `₹${total}`;
+
+      if (!activeBill.length) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:13px; text-align:center; padding:18px 0;">Tap items on the left to start billing.</p>`;
+        return;
+      }
+      box.innerHTML = activeBill.map(item => `
+        <div class="bill-row">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small style="color:var(--muted);">₹${item.price} × ${item.qty}</small>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="qty-mini" onclick="changeBillQty(${item.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-mini" onclick="changeBillQty(${item.id}, 1)">+</button>
+            <strong style="margin-left:6px;">₹${item.price * item.qty}</strong>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function completePosSale() {
+      if (!activeBill.length) return showToast("Add items to the counter bill first!");
+      const total = activeBill.reduce((s, i) => s + i.price * i.qty, 0);
+      const customer = document.getElementById("billCustomer").value.trim() || "Walk-in";
+      const mode = document.getElementById("billPayMode").value;
+      const billNo = `POS-${1001 + billCount}`;
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+      billCount += 1;
+      if (mode === "Cash") dailyCash += total;
+      else dailyUpi += total;
+
+      recentBills.unshift({ no: billNo, time: timeStr, customer, mode, total });
+      updateSalesKPIs();
+      renderRecentBills();
+
+      // Generate printable receipt text file
+      const lines = activeBill.map(i => `${i.name} x${i.qty}  =  ₹${i.price * i.qty}`).join("\n");
+      const receipt =
+        `========================================\n` +
+        `               JR MART                  \n` +
+        ` Near State Bank of India, Guru Harsahai\n` +
+        `           Punjab — 152022              \n` +
+        `========================================\n` +
+        `Bill No  : ${billNo}   Time: ${timeStr}\n` +
+        `Customer : ${customer}\n` +
+        `Payment  : ${mode}\n` +
+        `----------------------------------------\n` +
+        `${lines}\n` +
+        `----------------------------------------\n` +
+        `GRAND TOTAL : ₹${total}\n` +
+        `Thank you for shopping at JR MART!\n`;
+
+      const blob = new Blob([receipt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${billNo}_Receipt.txt`;
+      a.click();
+
+      activeBill = [];
+      document.getElementById("billCustomer").value = "";
+      renderBill();
+      showToast(`Bill ${billNo} (₹${total}) completed!`);
+    }
+
+    function updateSalesKPIs() {
+      const totalSales = dailyCash + dailyUpi;
+      document.getElementById("kpiTodaySales").textContent = `₹${totalSales.toLocaleString("en-IN")}`;
+      document.getElementById("kpiBillCount").textContent = `${billCount} Bills Processed`;
+      document.getElementById("kpiSplit").textContent = `₹${dailyCash.toLocaleString("en-IN")} / ₹${dailyUpi.toLocaleString("en-IN")}`;
+    }
+
+    function renderRecentBills() {
+      document.getElementById("recentBillsBody").innerHTML = recentBills.map(b => `
+        <tr>
+          <td><strong>${b.no}</strong></td>
+          <td>${b.time}</td>
+          <td>${b.customer}</td>
+          <td><span class="badge-ok">${b.mode}</span></td>
+          <td><strong>₹${b.total.toLocaleString("en-IN")}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    /* 2. Staff Shift Monitor */
+    let todayShifts = [
+      { name: "Amit", dept: "Counter & Billing", inTime: "08:28 AM", status: "Present" },
+      { name: "Kunal", dept: "Floor & Stock", inTime: "08:44 AM", status: "Late" },
+      { name: "Mehak", dept: "Billing Desk", inTime: "08:25 AM", status: "Present" },
+      { name: "Aman", dept: "Inventory & Packing", inTime: "08:31 AM", status: "Present" },
+      { name: "Kajal", dept: "Display & Billing", inTime: "08:29 AM", status: "Present" },
+      { name: "Harman", dept: "Delivery & Floor", inTime: "--:--", status: "Absent" }
+    ];
+
+    function renderShiftMonitor() {
+      const onDuty = todayShifts.filter(s => s.status !== "Absent").length;
+      document.getElementById("kpiStaffDuty").textContent = `${onDuty} / ${todayShifts.length}`;
+
+      document.getElementById("shiftMonitorBody").innerHTML = todayShifts.map((s, idx) => {
+        const badgeClass = s.status === "Present" ? "badge-ok" : s.status === "Absent" ? "badge-low" : "badge-warn";
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.dept}</td>
+            <td>${s.inTime}</td>
+            <td><span class="${badgeClass}">${s.status}</span></td>
+            <td>
+              <select onchange="overrideShift(${idx}, this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;">
+                <option value="Present" ${s.status === "Present" ? "selected" : ""}>Present</option>
+                <option value="Late" ${s.status === "Late" ? "selected" : ""}>Late</option>
+                <option value="Half-Day" ${s.status === "Half-Day" ? "selected" : ""}>Half-Day</option>
+                <option value="Absent" ${s.status === "Absent" ? "selected" : ""}>Absent</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function overrideShift(idx, newStatus) {
+      todayShifts[idx].status = newStatus;
+      if (newStatus !== "Absent" && todayShifts[idx].inTime === "--:--") {
+        todayShifts[idx].inTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      }
+      renderShiftMonitor();
+      showToast(`Updated ${todayShifts[idx].name} to ${newStatus}`);
+    }
+
+    /* 3. Stock Inward & Low Stock Alerts */
+    let inventory = [
+      { name: "Aashirvaad Chakki Atta (10 kg)", aisle: "Aisle 1 • Staples", qty: 24 },
+      { name: "Fortune Mustard Oil (1 L)", aisle: "Aisle 2 • Oils", qty: 32 },
+      { name: "Amul Pasteurised Butter (500g)", aisle: "Chiller • Dairy", qty: 4 },
+      { name: "Verka Pure Desi Ghee (1 L)", aisle: "Aisle 2 • Ghee", qty: 5 },
+      { name: "Premium Basmati Rice (5 kg)", aisle: "Aisle 1 • Rice", qty: 18 }
+    ];
+
+    function renderInventory() {
+      const lowCount = inventory.filter(i => i.qty <= 6).length;
+      document.getElementById("kpiLowStock").textContent = `${lowCount} Item${lowCount === 1 ? "" : "s"}`;
+
+      document.getElementById("stockTableBody").innerHTML = inventory.map((item, idx) => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.aisle}</td>
+          <td><strong>${item.qty} units</strong></td>
+          <td><span class="${item.qty <= 6 ? 'badge-low' : 'badge-ok'}">${item.qty <= 6 ? 'Low Stock' : 'In Stock'}</span></td>
+          <td>
+            <button class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="addStockInward(${idx})">+ Receive Stock</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function addStockInward(idx) {
+      const addQty = Number(prompt(`Enter newly arrived units for ${inventory[idx].name}:`, "10"));
+      if (!addQty || isNaN(addQty) || addQty <= 0) return;
+      inventory[idx].qty += addQty;
+      renderInventory();
+      showToast(`Added +${addQty} units to ${inventory[idx].name}`);
+    }
+
+    function sendDailyClosing() {
+      const total = dailyCash + dailyUpi;
+      const msg =
+        `JR MART — Daily Counter Closing Report%0A` +
+        `Location: Near State Bank of India, Guru Harsahai 152022%0A` +
+        `Manager: ${currentUser.name}%0A%0A` +
+        `Total Bills: ${billCount}%0A` +
+        `Cash Collection: ₹${dailyCash.toLocaleString("en-IN")}%0A` +
+        `UPI Collection: ₹${dailyUpi.toLocaleString("en-IN")}%0A` +
+        `*Total Day Sales: ₹${total.toLocaleString("en-IN")}*`;
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function switchMgrTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["pos", "staff", "stock"].forEach(id => {
+        document.getElementById(`tab-${id}`).style.display = id === tab ? "block" : "none";
+      });
+    }
+
+    function logoutManager() {
+      localStorage.removeItem("jr_mart_user");
+      window.location.href = "index.html";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    renderPosTiles();
+    renderBill();
+    renderRecentBills();
+    renderShiftMonitor();
+    renderInventory();
+  </script>
+</body>
+</html>

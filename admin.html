@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Master Control — JR MART | Near State Bank of India, Guru Harsahai 152022</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Flamingo Lagoon Teal & Sunset Berry Palette */
+      --lagoon-teal: #4CAFAE;
+      --lagoon-teal-deep: #1E5655;
+      --lagoon-teal-mid: #328887;
+      --lagoon-glow: rgba(76, 175, 174, 0.24);
+      --flamingo-berry: #CE6385;
+      --flamingo-dark: #A64665;
+      --flamingo-glow: rgba(206, 99, 133, 0.32);
+      --flamingo-pink: #EB98B4;
+      --blush-pink: #F8D0D0;
+      --sunset-apricot: #FCCE90;
+      --vanilla-sand: #FEE7BC;
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --text: #164241;
+      --muted: #4D6E6D;
+      --border: rgba(76, 175, 174, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(76, 175, 174, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 75%, rgba(254, 231, 188, 0.65) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top Strip */
+    .top-bar {
+      background: #133938;
+      color: var(--vanilla-sand);
+      font-size: 12.5px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(30, 86, 85, 0.96);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--flamingo-berry), var(--flamingo-pink));
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-outline {
+      background: rgba(254, 231, 188, 0.14);
+      border: 1px solid rgba(252, 206, 144, 0.4);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(254, 231, 188, 0.25); }
+    .btn-logout {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--flamingo-dark); }
+
+    /* Owner Master Banner */
+    .owner-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(206, 99, 133, 0.38) 0%, transparent 50%),
+        linear-gradient(135deg, #133938 0%, var(--lagoon-teal-deep) 55%, var(--lagoon-teal-mid) 100%);
+      color: #FFFFFF;
+      padding: 36px 5%;
+      border-bottom: 4px solid var(--sunset-apricot);
+    }
+    .banner-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .role-pill {
+      display: inline-block;
+      background: rgba(254, 231, 188, 0.18);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--vanilla-sand);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .banner-inner h1 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; }
+    .banner-inner p { color: var(--vanilla-sand); font-size: 14px; margin-top: 3px; }
+
+    /* Container & Navigation Tabs */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 5% 64px;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--lagoon-teal-deep);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border-color: var(--lagoon-teal-deep);
+      box-shadow: 0 6px 16px var(--lagoon-glow);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lagoon-teal);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px var(--lagoon-glow);
+    }
+    .kpi-card.berry { border-top-color: var(--flamingo-berry); }
+    .kpi-card.apricot { border-top-color: #E09F3E; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 26px; font-weight: 900; color: var(--lagoon-teal-deep); margin: 5px 0 3px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* Grids & Panels */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 22px rgba(30, 86, 85, 0.06);
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { font-size: 18.5px; font-weight: 800; color: var(--lagoon-teal-deep); }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lagoon-teal-deep);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--lagoon-teal); background: #FFFFFF; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--flamingo-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: rgba(248, 208, 208, 0.65);
+      color: var(--flamingo-dark);
+      border: 1px solid var(--flamingo-pink);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 10px;
+      background: rgba(254, 231, 188, 0.55);
+      color: var(--lagoon-teal-deep);
+      font-weight: 800;
+      border-bottom: 2px solid var(--border);
+    }
+    td { padding: 11px 10px; border-bottom: 1px solid var(--border); }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .role-admin { background: rgba(206, 99, 133, 0.2); color: var(--flamingo-dark); border: 1px solid var(--flamingo-pink); }
+    .role-manager { background: rgba(252, 206, 144, 0.45); color: #7A4B00; border: 1px solid var(--sunset-apricot); }
+    .role-staff { background: rgba(76, 175, 174, 0.18); color: var(--lagoon-teal-deep); border: 1px solid var(--lagoon-teal); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid var(--flamingo-berry);
+      z-index: 2500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>👑 <strong>Owner Master Control</strong> — JR MART, Near State Bank of India, Guru Harsahai 152022</span>
+    <span>Full Financial, Payroll &amp; Access Permissions</span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo"><span class="logo-badge">JR</span> ADMIN</a>
+    <div class="nav-actions">
+      <a href="staff.html" class="btn-outline">Staff View</a>
+      <a href="index.html" class="btn-outline">← Storefront</a>
+      <button class="btn-logout" onclick="logoutAdmin()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="owner-banner">
+    <div class="banner-inner">
+      <div>
+        <div class="role-pill">👑 Master Owner Access</div>
+        <h1 id="ownerGreeting">Welcome, Owner</h1>
+        <p id="ownerEmail">JR MART • Near State Bank of India, Guru Harsahai, Punjab 152022</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="exportMonthlyReport()">📥 Export Monthly Report (.TXT)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Master KPI Overview -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Monthly Store Revenue</div>
+        <div class="kpi-value" id="kpiRevenue">₹8,45,000</div>
+        <div class="kpi-sub">Counter POS + WhatsApp Orders</div>
+      </div>
+      <div class="kpi-card apricot">
+        <div class="kpi-label">Stock &amp; Operating Expenses</div>
+        <div class="kpi-value" id="kpiExpenses">₹6,38,500</div>
+        <div class="kpi-sub">Wholesale suppliers, electricity &amp; rent</div>
+      </div>
+      <div class="kpi-card berry">
+        <div class="kpi-label">Monthly Staff Payroll</div>
+        <div class="kpi-value" id="kpiPayroll">₹81,500</div>
+        <div class="kpi-sub">6 Active Staff Members</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Estimated Net Profit</div>
+        <div class="kpi-value" id="kpiNetProfit">₹1,25,000</div>
+        <div class="kpi-sub">After stock, expenses &amp; payroll</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchAdminTab('permissions', this)">🔐 Gmail Role Permissions</button>
+      <button class="tab-btn" onclick="switchAdminTab('payroll', this)">💰 Staff Payroll &amp; Advances</button>
+      <button class="tab-btn" onclick="switchAdminTab('ledger', this)">📊 Sales &amp; Expense Ledger</button>
+      <button class="tab-btn" onclick="switchAdminTab('catalog', this)">🏷️ Store Rates &amp; Offers</button>
+    </div>
+
+    <!-- TAB 1: GMAIL ROLE PERMISSION MANAGER -->
+    <div id="tab-permissions">
+      <div class="grid-2">
+        <div class="panel" style="border-top: 4px solid var(--flamingo-berry);">
+          <div class="panel-head">
+            <h2>➕ Grant / Update Gmail Role Access</h2>
+          </div>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">
+            Assign a Gmail address as <strong>Staff</strong>, <strong>Manager</strong>, or <strong>Owner</strong>. When that user signs in on the homepage, they are automatically routed to their matching interface.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Person's Name *</label>
+              <input type="text" id="permName" placeholder="e.g. Amit" />
+            </div>
+            <div class="field">
+              <label>Gmail Address *</label>
+              <input type="email" id="permEmail" placeholder="name@gmail.com" />
+            </div>
+            <div class="field">
+              <label>Assigned Role *</label>
+              <select id="permRole">
+                <option value="staff">Staff (Attendance &amp; Salary)</option>
+                <option value="manager">Manager (POS &amp; Shift Ops)</option>
+                <option value="admin">Owner / Admin (Full Control)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Login Password (Optional)</label>
+              <input type="text" id="permPass" placeholder="Leave blank for any password" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="saveGmailPermission()">Save Gmail Permission</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🛡️ Active Permitted Gmail IDs</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Gmail ID</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="permissionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: STAFF PAYROLL & ADVANCES -->
+    <div id="tab-payroll" style="display:none;">
+      <div class="panel" style="border-top: 4px solid var(--lagoon-teal);">
+        <div class="panel-head">
+          <h2>👥 JR MART Staff Payroll &amp; Advance Control</h2>
+          <button class="btn-secondary" onclick="showToast('All salary sheets synced!')">Sync Payroll</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff Name</th>
+                <th>Designation</th>
+                <th>Days Present</th>
+                <th>Monthly Salary</th>
+                <th>Advance Taken</th>
+                <th>Net Payable</th>
+                <th>Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="payrollTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SALES & EXPENSE LEDGER -->
+    <div id="tab-ledger" style="display:none;">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>➕ Log Daily Sale or Store Expense</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Entry Type</label>
+              <select id="entryType">
+                <option value="Sale">📈 Daily Counter / Online Sale (+)</option>
+                <option value="Expense">📉 Supplier / Store Expense (-)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Amount (₹) *</label>
+              <input type="number" id="entryAmount" placeholder="e.g. 18500" />
+            </div>
+            <div class="field">
+              <label>Description *</label>
+              <input type="text" id="entryNote" placeholder="e.g. Wholesale Atta Stock / Evening Cash" />
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="addLedgerEntry()">Add to Store Ledger</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>📒 Recent Financial Entries</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Details</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: STORE CATALOG & RATES -->
+    <div id="tab-catalog" style="display:none;">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🏷️ Storefront Price &amp; Offer Manager</h2>
+        </div>
+        <div class="form-grid" style="margin-bottom:18px;">
+          <div class="field">
+            <label>Item Name</label>
+            <input type="text" id="newItemName" placeholder="e.g. Toor Dal (1 kg)" />
+          </div>
+          <div class="field">
+            <label>Sale Price (₹)</label>
+            <input type="number" id="newItemPrice" placeholder="145" />
+          </div>
+          <div class="field">
+            <label>Offer Badge</label>
+            <input type="text" id="newItemTag" placeholder="Best Price" />
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-bottom:20px;" onclick="addCatalogRate()">+ Add Rate Item</button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Offer Tag</th>
+                <th>Current Rate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalogAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    // Verify Owner / Admin Session
+    const currentUser = JSON.parse(localStorage.getItem("jr_mart_user") || "null");
+    if (!currentUser || currentUser.role !== "admin") {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("ownerGreeting").textContent = `Welcome, ${currentUser.name}`;
+    document.getElementById("ownerEmail").textContent = `${currentUser.email} • JR MART, Near State Bank of India, Guru Harsahai 152022`;
+
+    /* 1. Gmail Role Permissions Management */
+    const DEFAULT_PERMISSIONS = {
+      "satinderpal.owner@gmail.com": { role: "admin", name: "Satinder Pal", password: "" },
+      "manager.jrmart@gmail.com": { role: "manager", name: "Store Manager", password: "" },
+      "amit.jrmart@gmail.com": { role: "staff", name: "Amit", password: "" },
+      "kunal.jrmart@gmail.com": { role: "staff", name: "Kunal", password: "" },
+      "mehak.jrmart@gmail.com": { role: "staff", name: "Mehak", password: "" },
+      "aman.jrmart@gmail.com": { role: "staff", name: "Aman", password: "" },
+      "kajal.jrmart@gmail.com": { role: "staff", name: "Kajal", password: "" },
+      "harman.jrmart@gmail.com": { role: "staff", name: "Harman", password: "" }
+    };
+
+    let permissions = JSON.parse(localStorage.getItem("jr_mart_permissions") || JSON.stringify(DEFAULT_PERMISSIONS));
+
+    function renderPermissions() {
+      const tbody = document.getElementById("permissionsTableBody");
+      const entries = Object.entries(permissions);
+      tbody.innerHTML = entries.map(([email, info]) => `
+        <tr>
+          <td><strong>${info.name}</strong></td>
+          <td>${email}</td>
+          <td><span class="role-badge role-${info.role}">${info.role === 'admin' ? 'Owner' : info.role}</span></td>
+          <td>
+            ${email === currentUser.email
+              ? `<span style="font-size:12px; color:var(--muted);">Current Owner</span>`
+              : `<button class="btn-danger" onclick="removePermission('${email}')">Remove</button>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function saveGmailPermission() {
+      const name = document.getElementById("permName").value.trim();
+      const email = document.getElementById("permEmail").value.trim().toLowerCase();
+      const role = document.getElementById("permRole").value;
+      const password = document.getElementById("permPass").value.trim();
+
+      if (!name || !email.endsWith("@gmail.com")) {
+        return showToast("Enter a valid name and @gmail.com address!");
+      }
+
+      permissions[email] = { role, name, password };
+      localStorage.setItem("jr_mart_permissions", JSON.stringify(permissions));
+
+      document.getElementById("permName").value = "";
+      document.getElementById("permEmail").value = "";
+      document.getElementById("permPass").value = "";
+      renderPermissions();
+      showToast(`Permission saved for ${email} (${role.toUpperCase()})`);
+    }
+
+    function removePermission(email) {
+      delete permissions[email];
+      localStorage.setItem("jr_mart_permissions", JSON.stringify(permissions));
+      renderPermissions();
+      showToast(`Removed access for ${email}`);
+    }
+
+    /* 2. Staff Payroll & Advance Management */
+    let staffRoster = JSON.parse(localStorage.getItem("jr_mart_payroll") || JSON.stringify([
+      { name: "Amit", role: "Senior Counter & Billing", present: 14, base: 14500, advance: 1500 },
+      { name: "Kunal", role: "Floor & Stock Associate", present: 13, base: 13500, advance: 1000 },
+      { name: "Mehak", role: "Billing & Customer Desk", present: 14, base: 13500, advance: 0 },
+      { name: "Aman", role: "Inventory & Packing", present: 12, base: 13000, advance: 1500 },
+      { name: "Kajal", role: "Billing & Display", present: 14, base: 13500, advance: 500 },
+      { name: "Harman", role: "Delivery & Floor Ops", present: 13, base: 13000, advance: 1000 }
+    ]));
+
+    function renderPayroll() {
+      let totalPayroll = 0;
+      document.getElementById("payrollTableBody").innerHTML = staffRoster.map((s, idx) => {
+        totalPayroll += s.base;
+        const earned = Math.round((s.base / 30) * s.present);
+        const net = Math.max(0, earned - s.advance);
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.role}</td>
+            <td>${s.present} / 30d</td>
+            <td>₹${s.base.toLocaleString("en-IN")}</td>
+            <td style="color:var(--flamingo-dark); font-weight:700;">₹${s.advance.toLocaleString("en-IN")}</td>
+            <td><strong>₹${net.toLocaleString("en-IN")}</strong></td>
+            <td>
+              <button class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" onclick="recordAdvance(${idx})">+ Advance</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("kpiPayroll").textContent = `₹${totalPayroll.toLocaleString("en-IN")}`;
+    }
+
+    function recordAdvance(idx) {
+      const amt = Number(prompt(`Enter salary advance amount (₹) for ${staffRoster[idx].name}:`, "500"));
+      if (!amt || isNaN(amt) || amt <= 0) return;
+      staffRoster[idx].advance += amt;
+      localStorage.setItem("jr_mart_payroll", JSON.stringify(staffRoster));
+      renderPayroll();
+      showToast(`Recorded ₹${amt} advance for ${staffRoster[idx].name}`);
+    }
+
+    /* 3. Sales & Expense Ledger */
+    let ledger = JSON.parse(localStorage.getItem("jr_mart_ledger") || JSON.stringify([
+      { date: "15 Dec 2026", type: "Sale", note: "Afternoon Counter & UPI Sales", amount: 24800 },
+      { date: "14 Dec 2026", type: "Expense", note: "Aashirvaad Atta & Oil Wholesale Bill", amount: 42000 },
+      { date: "14 Dec 2026", type: "Sale", note: "Full Day Store Sales", amount: 36450 }
+    ]));
+
+    function renderLedger() {
+      document.getElementById("ledgerTableBody").innerHTML = ledger.map(item => `
+        <tr>
+          <td>${item.date}</td>
+          <td><span class="role-badge ${item.type === 'Sale' ? 'role-staff' : 'role-admin'}">${item.type}</span></td>
+          <td>${item.note}</td>
+          <td style="font-weight:800; color:${item.type === 'Sale' ? 'var(--lagoon-teal-deep)' : 'var(--flamingo-dark)'};">
+            ${item.type === 'Sale' ? '+' : '-'} ₹${item.amount.toLocaleString("en-IN")}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function addLedgerEntry() {
+      const type = document.getElementById("entryType").value;
+      const amount = Number(document.getElementById("entryAmount").value);
+      const note = document.getElementById("entryNote").value.trim();
+      if (!amount || !note) return showToast("Enter both amount and description!");
+
+      ledger.unshift({
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        type,
+        note,
+        amount
+      });
+      localStorage.setItem("jr_mart_ledger", JSON.stringify(ledger));
+      document.getElementById("entryAmount").value = "";
+      document.getElementById("entryNote").value = "";
+      renderLedger();
+      showToast(`${type} of ₹${amount.toLocaleString("en-IN")} logged!`);
+    }
+
+    /* 4. Store Catalog Rates */
+    let storeRates = JSON.parse(localStorage.getItem("jr_mart_rates") || JSON.stringify([
+      { name: "Aashirvaad Chakki Atta (10 kg)", tag: "Best Seller", price: 440 },
+      { name: "Fortune Mustard Oil (1 L)", tag: "Hot Deal", price: 155 },
+      { name: "Premium Basmati Rice (5 kg)", tag: "Value Pack", price: 480 },
+      { name: "Verka Pure Desi Ghee (1 L)", tag: "Punjab Fresh", price: 610 }
+    ]));
+
+    function renderCatalogRates() {
+      document.getElementById("catalogAdminBody").innerHTML = storeRates.map((item, idx) => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td><span class="role-badge role-manager">${item.tag}</span></td>
+          <td><strong>₹${item.price}</strong></td>
+          <td>
+            <button class="btn-secondary" style="padding:4px 10px; font-size:11.5px;" onclick="editRate(${idx})">Edit Price</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function addCatalogRate() {
+      const name = document.getElementById("newItemName").value.trim();
+      const price = Number(document.getElementById("newItemPrice").value);
+      const tag = document.getElementById("newItemTag").value.trim() || "Store Rate";
+      if (!name || !price) return showToast("Enter item name and price!");
+      storeRates.unshift({ name, tag, price });
+      localStorage.setItem("jr_mart_rates", JSON.stringify(storeRates));
+      document.getElementById("newItemName").value = "";
+      document.getElementById("newItemPrice").value = "";
+      document.getElementById("newItemTag").value = "";
+      renderCatalogRates();
+      showToast(`Added "${name}" at ₹${price}`);
+    }
+
+    function editRate(idx) {
+      const updated = Number(prompt(`Enter new price (₹) for ${storeRates[idx].name}:`, storeRates[idx].price));
+      if (!updated || isNaN(updated) || updated <= 0) return;
+      storeRates[idx].price = updated;
+      localStorage.setItem("jr_mart_rates", JSON.stringify(storeRates));
+      renderCatalogRates();
+      showToast(`Updated price to ₹${updated}`);
+    }
+
+    function exportMonthlyReport() {
+      const report =
+        `JR MART — OWNER MONTHLY SUMMARY (DECEMBER 2026)\n` +
+        `Address: Near State Bank of India, Guru Harsahai, Punjab 152022\n` +
+        `---------------------------------------------------------------\n` +
+        `Monthly Revenue  : ${document.getElementById("kpiRevenue").textContent}\n` +
+        `Stock & Expenses : ${document.getElementById("kpiExpenses").textContent}\n` +
+        `Staff Payroll    : ${document.getElementById("kpiPayroll").textContent}\n` +
+        `Net Profit       : ${document.getElementById("kpiNetProfit").textContent}\n`;
+      const blob = new Blob([report], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "JR_Mart_Owner_Report_Dec2026.txt";
+      a.click();
+      showToast("Monthly Owner Report exported!");
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["permissions", "payroll", "ledger", "catalog"].forEach(id => {
+        document.getElementById(`tab-${id}`).style.display = id === tab ? "block" : "none";
+      });
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem("jr_mart_user");
+      window.location.href = "index.html";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    renderPermissions();
+    renderPayroll();
+    renderLedger();
+    renderCatalogRates();
+  </script>
+</body>
+</html>

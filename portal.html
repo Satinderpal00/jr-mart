@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — JR MART | Near State Bank of India, Guru Harsahai 152022</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --lagoon-teal: #4CAFAE;
+      --lagoon-teal-deep: #1E5655;
+      --lagoon-teal-mid: #328887;
+      --lagoon-glow: rgba(76, 175, 174, 0.24);
+      --flamingo-berry: #CE6385;
+      --flamingo-dark: #A64665;
+      --flamingo-glow: rgba(206, 99, 133, 0.32);
+      --flamingo-pink: #EB98B4;
+      --blush-pink: #F8D0D0;
+      --sunset-apricot: #FCCE90;
+      --vanilla-sand: #FEE7BC;
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --text: #164241;
+      --muted: #4D6E6D;
+      --border: rgba(76, 175, 174, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(76, 175, 174, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 75%, rgba(254, 231, 188, 0.65) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top Bar */
+    .top-bar {
+      background: #133938;
+      color: var(--vanilla-sand);
+      font-size: 12.5px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(30, 86, 85, 0.96);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--flamingo-berry), var(--flamingo-pink));
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-outline {
+      background: rgba(254, 231, 188, 0.14);
+      border: 1px solid rgba(252, 206, 144, 0.4);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { background: rgba(254, 231, 188, 0.25); }
+    .btn-logout {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--flamingo-dark); }
+
+    /* Customer Welcome Banner */
+    .welcome-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(206, 99, 133, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, var(--lagoon-teal-deep) 0%, var(--lagoon-teal-mid) 58%, var(--lagoon-teal) 100%);
+      color: #FFFFFF;
+      padding: 40px 5%;
+      border-bottom: 4px solid var(--sunset-apricot);
+    }
+    .banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .welcome-pill {
+      display: inline-block;
+      background: rgba(254, 231, 188, 0.18);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--vanilla-sand);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .banner-inner h1 { font-size: clamp(26px, 3.5vw, 36px); font-weight: 900; }
+    .banner-inner p { color: var(--vanilla-sand); font-size: 14.5px; margin-top: 4px; }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 5% 64px;
+    }
+
+    /* Overview KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lagoon-teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px var(--lagoon-glow);
+    }
+    .kpi-card.accent { border-top-color: var(--flamingo-berry); }
+    .kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 26px; font-weight: 900; color: var(--lagoon-teal-deep); margin: 6px 0 4px; }
+    .kpi-sub { font-size: 13px; color: var(--muted); }
+
+    /* Two-Column Workspace: Left (Shop & Reorder) | Right (Cart & Address) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 22px rgba(30, 86, 85, 0.06);
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { font-size: 19px; font-weight: 800; color: var(--lagoon-teal-deep); }
+
+    /* Quick Reorder Strip */
+    .reorder-list { display: flex; flex-direction: column; gap: 10px; }
+    .reorder-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .btn-sm {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: linear-gradient(135deg, var(--flamingo-berry), #DF7898); }
+
+    /* Search & Filter */
+    .search-bar {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .search-bar:focus { border-color: var(--lagoon-teal); background: #FFFFFF; }
+
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .pill {
+      background: rgba(254, 231, 188, 0.55);
+      color: var(--lagoon-teal-deep);
+      border: 1px solid var(--sunset-apricot);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      border-color: var(--lagoon-teal-deep);
+    }
+
+    /* Mini Product Cards */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px var(--lagoon-glow); }
+    .tag-pink {
+      display: inline-block;
+      background: rgba(248, 208, 208, 0.55);
+      color: var(--flamingo-dark);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+    .prod-card h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; }
+    .prod-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .prod-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Right Column: Active Cart & Address */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      background: var(--vanilla-sand);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--lagoon-teal-deep);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 8px 20px var(--flamingo-glow);
+    }
+    .order-btn:hover { filter: brightness(1.06); }
+
+    .address-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    /* Order History Table */
+    .history-row {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .status-badge {
+      background: rgba(76, 175, 174, 0.18);
+      color: var(--lagoon-teal-deep);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid var(--flamingo-berry);
+      z-index: 2500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>📍 <strong>JR MART</strong> — Near State Bank of India, Guru Harsahai, Punjab 152022</span>
+    <span>🕒 Store Open: <strong>8:00 AM – 9:30 PM</strong></span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo"><span class="logo-badge">JR</span> MART</a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline">← Storefront</a>
+      <button class="btn-logout" onclick="logoutCustomer()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Customer Welcome Header -->
+  <div class="welcome-banner">
+    <div class="banner-inner">
+      <div>
+        <div class="welcome-pill">✨ Verified Customer Account</div>
+        <h1 id="welcomeHeading">Welcome back!</h1>
+        <p id="welcomeEmail">Signed in to JR MART Guru Harsahai</p>
+      </div>
+      <div style="background:rgba(22,66,65,0.55); border:1px solid var(--sunset-apricot); padding:14px 20px; border-radius:14px;">
+        <div style="font-size:12px; color:var(--vanilla-sand);">Delivery / Pickup Hub</div>
+        <strong style="font-size:14.5px;">Near State Bank of India, Guru Harsahai 152022</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Customer KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card accent">
+        <div class="kpi-label">JR Mart Reward Points</div>
+        <div class="kpi-value" id="rewardPoints">120 pts</div>
+        <div class="kpi-sub" id="rewardValue">Worth ₹30 off on in-store billing</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Items in Your List</div>
+        <div class="kpi-value" id="kpiCartCount">0 Items</div>
+        <div class="kpi-sub" id="kpiCartTotal">Estimated Total: ₹0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Orders Placed</div>
+        <div class="kpi-value" id="kpiOrderCount">0 Orders</div>
+        <div class="kpi-sub">Earn 10 points on every ₹100 spent</div>
+      </div>
+    </div>
+
+    <!-- Main Customer Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Column: Quick Reorder + Full Store Catalog -->
+      <div>
+        <!-- Quick Reorder Essentials -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>⚡ Quick Reorder Household Staples</h2>
+            <span style="font-size:12px; color:var(--muted);">1-Tap Add</span>
+          </div>
+          <div class="reorder-list">
+            <div class="reorder-row">
+              <div>
+                <strong>Aashirvaad Chakki Atta (10 kg)</strong>
+                <div style="font-size:12.5px; color:var(--muted);">Monthly Staple • ₹440</div>
+              </div>
+              <button class="btn-sm" onclick="addProduct(1)">+ Reorder</button>
+            </div>
+            <div class="reorder-row">
+              <div>
+                <strong>Fortune Kachi Ghani Mustard Oil (1 L)</strong>
+                <div style="font-size:12.5px; color:var(--muted);">Cooking Essential • ₹155</div>
+              </div>
+              <button class="btn-sm" onclick="addProduct(2)">+ Reorder</button>
+            </div>
+            <div class="reorder-row">
+              <div>
+                <strong>Full Family Monthly Rashan Pack</strong>
+                <div style="font-size:12.5px; color:var(--muted);">Save ₹160 Bundle • ₹1,490</div>
+              </div>
+              <button class="btn-sm" onclick="addCombo('Full Family Monthly Rashan', 1490)">+ Reorder</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Browse & Add Catalog -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🛒 Browse Store Catalog</h2>
+          </div>
+          <input type="text" class="search-bar" id="searchBox" placeholder="Search atta, rice, oil, ghee, butter, detergent..." onkeyup="renderCatalog()" />
+          <div class="filter-row">
+            <button class="pill active" onclick="filterCat('all', this)">All</button>
+            <button class="pill" onclick="filterCat('staples', this)">Atta &amp; Rice</button>
+            <button class="pill" onclick="filterCat('oils', this)">Oils &amp; Ghee</button>
+            <button class="pill" onclick="filterCat('dairy', this)">Dairy &amp; Fresh</button>
+            <button class="pill" onclick="filterCat('home', this)">Household</button>
+          </div>
+          <div class="prod-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Active Cart Checkout, Delivery Address & Past Orders -->
+      <div>
+        <!-- Active Shopping List -->
+        <div class="panel" style="border-top: 4px solid var(--flamingo-berry);">
+          <div class="panel-head">
+            <h2>🛍️ Your Order List</h2>
+            <button onclick="clearCart()" style="background:none; border:none; color:var(--flamingo-dark); font-size:12.5px; font-weight:700; cursor:pointer;">Clear All</button>
+          </div>
+          <div id="cartContainer"></div>
+
+          <div style="margin-top:14px;">
+            <label style="font-size:12.5px; font-weight:700; color:var(--lagoon-teal-deep);">Order Mode</label>
+            <select id="deliveryMode" class="address-input" style="margin-top:4px;">
+              <option value="Home Delivery (Guru Harsahai)">🚚 Home Delivery (Guru Harsahai 152022)</option>
+              <option value="Store Counter Pickup">🏪 Store Counter Pickup (Near SBI)</option>
+            </select>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:18px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <span>Total Payable</span>
+            <span id="cartTotalDisplay">₹0</span>
+          </div>
+
+          <button class="order-btn" onclick="placeCustomerOrder()">📲 Confirm &amp; Send Order on WhatsApp</button>
+        </div>
+
+        <!-- Saved Delivery Address -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>📍 Saved Delivery Address</h2>
+          </div>
+          <label style="font-size:12.5px; color:var(--muted);">Address in Guru Harsahai (152022)</label>
+          <textarea id="savedAddress" rows="2" class="address-input" placeholder="Enter street / ward / landmark in Guru Harsahai..."></textarea>
+          <label style="font-size:12.5px; color:var(--muted);">Contact Mobile Number</label>
+          <input type="tel" id="savedPhone" maxlength="10" class="address-input" placeholder="10-digit mobile number" />
+          <button class="btn-sm" style="width:100%; padding:10px;" onclick="saveCustomerProfile()">Save Address &amp; Phone</button>
+        </div>
+
+        <!-- Recent Order History -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🧾 My Recent Orders</h2>
+          </div>
+          <div id="orderHistoryList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Aashirvaad Chakki Atta (10 kg)", cat: "staples", price: 440, tag: "Best Seller", icon: "🌾", desc: "100% whole wheat sharbati atta." },
+      { id: 2, name: "Fortune Mustard Oil (1 L)", cat: "oils", price: 155, tag: "Hot Deal", icon: "🫙", desc: "Pure kachi ghani mustard oil." },
+      { id: 3, name: "Premium Basmati Rice (5 kg)", cat: "staples", price: 480, tag: "Value Pack", icon: "🍚", desc: "Long-grain aged aromatic rice." },
+      { id: 4, name: "Amul Butter (500g)", cat: "dairy", price: 275, tag: "Fresh Stock", icon: "🧈", desc: "Chilled dairy counter batch." },
+      { id: 5, name: "Tata Salt Iodized (1 kg)", cat: "staples", price: 26, tag: "Daily Need", icon: "🧂", desc: "Pure iodized kitchen salt." },
+      { id: 6, name: "Refined Sugar (5 kg)", cat: "staples", price: 225, tag: "Offer", icon: "🍬", desc: "Clean crystal white sugar." },
+      { id: 7, name: "Verka Pure Desi Ghee (1 L)", cat: "dairy", price: 610, tag: "Punjab Fresh", icon: "🥛", desc: "Rich aromatic pure desi ghee." },
+      { id: 8, name: "Surf Excel Easy Wash (3 kg)", cat: "home", price: 365, tag: "Save ₹45", icon: "🧴", desc: "Superfine detergent powder." }
+    ];
+
+    // Verify customer session from index.html
+    const currentUser = JSON.parse(localStorage.getItem("jr_mart_user") || "null");
+    if (!currentUser) {
+      window.location.href = "index.html";
+    }
+
+    let activeCat = "all";
+    let cart = JSON.parse(localStorage.getItem("jr_mart_cart") || "[]");
+    const profileKey = `jr_mart_profile_${currentUser.email}`;
+    const ordersKey = `jr_mart_orders_${currentUser.email}`;
+
+    let profile = JSON.parse(localStorage.getItem(profileKey) || JSON.stringify({
+      address: "Guru Harsahai, Punjab 152022",
+      phone: "",
+      points: 120
+    }));
+
+    let pastOrders = JSON.parse(localStorage.getItem(ordersKey) || "[]");
+
+    // Initialize Header & Profile Fields
+    document.getElementById("welcomeHeading").textContent = `Welcome, ${currentUser.name}!`;
+    document.getElementById("welcomeEmail").textContent = `${currentUser.email} • JR MART Loyalty Member`;
+    document.getElementById("savedAddress").value = profile.address || "";
+    document.getElementById("savedPhone").value = profile.phone || "";
+
+    function updateStats() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("kpiCartCount").textContent = `${count} Item${count === 1 ? "" : "s"}`;
+      document.getElementById("kpiCartTotal").textContent = `Estimated Total: ₹${total}`;
+      document.getElementById("cartTotalDisplay").textContent = `₹${total}`;
+      document.getElementById("rewardPoints").textContent = `${profile.points} pts`;
+      document.getElementById("rewardValue").textContent = `Worth ₹${Math.floor(profile.points / 4)} off on in-store billing`;
+      document.getElementById("kpiOrderCount").textContent = `${pastOrders.length} Order${pastOrders.length === 1 ? "" : "s"}`;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const filtered = PRODUCTS.filter(p =>
+        (activeCat === "all" || p.cat === activeCat) &&
+        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+      );
+
+      document.getElementById("catalogGrid").innerHTML = filtered.map(p => `
+        <div class="prod-card">
+          <div>
+            <span class="tag-pink">${p.tag}</span>
+            <div style="font-size:26px; margin-bottom:6px;">${p.icon}</div>
+            <h4>${p.name}</h4>
+            <p>${p.desc}</p>
+          </div>
+          <div class="prod-bottom">
+            <strong style="font-size:17px;">₹${p.price}</strong>
+            <button class="btn-sm" onclick="addProduct(${p.id})">+ Add</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog();
+    }
+
+    function saveCart() {
+      localStorage.setItem("jr_mart_cart", JSON.stringify(cart));
+      renderCart();
+      updateStats();
+    }
+
+    function addProduct(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+      showToast(`Added "${item.name}"`);
+    }
+
+    function addCombo(name, price) {
+      const found = cart.find(c => c.name === name);
+      if (found) found.qty += 1;
+      else cart.push({ id: Date.now(), name, price, qty: 1 });
+      saveCart();
+      showToast(`Added "${name}"`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      showToast("Order list cleared");
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartContainer");
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:13.5px; text-align:center; padding:18px 0;">Your list is empty. Add items from the catalog or quick reorder.</p>`;
+        return;
+      }
+      box.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small style="color:var(--muted);">₹${item.price} × ${item.qty} = <strong>₹${item.price * item.qty}</strong></small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveCustomerProfile() {
+      profile.address = document.getElementById("savedAddress").value.trim();
+      profile.phone = document.getElementById("savedPhone").value.trim();
+      localStorage.setItem(profileKey, JSON.stringify(profile));
+      showToast("Address & mobile saved!");
+    }
+
+    function placeCustomerOrder() {
+      if (!cart.length) return showToast("Please add at least 1 item to your list first!");
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const mode = document.getElementById("deliveryMode").value;
+      const address = document.getElementById("savedAddress").value.trim() || "Guru Harsahai 152022";
+      const phone = document.getElementById("savedPhone").value.trim() || "Not provided";
+
+      // Save to customer's order history & award loyalty points
+      const orderRecord = {
+        id: "JR-" + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        itemsCount: cart.reduce((s, i) => s + i.qty, 0),
+        total,
+        mode,
+        status: "Sent to Store"
+      };
+      pastOrders.unshift(orderRecord);
+      localStorage.setItem(ordersKey, JSON.stringify(pastOrders));
+
+      profile.points += Math.floor(total / 10);
+      localStorage.setItem(profileKey, JSON.stringify(profile));
+
+      renderOrderHistory();
+      updateStats();
+
+      // Build formatted WhatsApp order for JR MART
+      const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("%0A");
+      const msg =
+        `Hello JR MART (Near State Bank of India, Guru Harsahai 152022),%0A` +
+        `*Order ID:* ${orderRecord.id}%0A` +
+        `*Customer:* ${currentUser.name} (${currentUser.email})%0A` +
+        `*Phone:* ${phone}%0A` +
+        `*Mode:* ${mode}%0A` +
+        `*Address:* ${address}%0A%0A` +
+        `${lines}%0A%0A` +
+        `*Total Amount: ₹${total}*`;
+
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function renderOrderHistory() {
+      const list = document.getElementById("orderHistoryList");
+      if (!pastOrders.length) {
+        list.innerHTML = `<p style="color:var(--muted); font-size:13px;">No orders placed yet. Your confirmed orders will appear here.</p>`;
+        return;
+      }
+      list.innerHTML = pastOrders.slice(0, 5).map(o => `
+        <div class="history-row">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong>${o.id} • ${o.date}</strong>
+            <span class="status-badge">${o.status}</span>
+          </div>
+          <div style="color:var(--muted);">${o.itemsCount} items • <strong>₹${o.total}</strong> (${o.mode})</div>
+        </div>
+      `).join("");
+    }
+
+    function logoutCustomer() {
+      localStorage.removeItem("jr_mart_user");
+      window.location.href = "index.html";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    renderCatalog();
+    renderCart();
+    renderOrderHistory();
+    updateStats();
+  </script>
+</body>
+</html>

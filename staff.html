@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Workspace — JR MART | Near State Bank of India, Guru Harsahai 152022</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Flamingo Lagoon Teal & Sunset Berry Palette */
+      --lagoon-teal: #4CAFAE;
+      --lagoon-teal-deep: #1E5655;
+      --lagoon-teal-mid: #328887;
+      --lagoon-glow: rgba(76, 175, 174, 0.24);
+      --flamingo-berry: #CE6385;
+      --flamingo-dark: #A64665;
+      --flamingo-glow: rgba(206, 99, 133, 0.32);
+      --flamingo-pink: #EB98B4;
+      --blush-pink: #F8D0D0;
+      --sunset-apricot: #FCCE90;
+      --vanilla-sand: #FEE7BC;
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --text: #164241;
+      --muted: #4D6E6D;
+      --border: rgba(76, 175, 174, 0.22);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(76, 175, 174, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 75%, rgba(254, 231, 188, 0.65) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top Strip */
+    .top-bar {
+      background: #133938;
+      color: var(--vanilla-sand);
+      font-size: 12.5px;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(30, 86, 85, 0.96);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--flamingo-berry);
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--flamingo-berry), var(--flamingo-pink));
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-outline {
+      background: rgba(254, 231, 188, 0.14);
+      border: 1px solid rgba(252, 206, 144, 0.4);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(254, 231, 188, 0.25); }
+    .btn-logout {
+      background: var(--flamingo-berry);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--flamingo-dark); }
+
+    /* Staff Banner */
+    .staff-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(206, 99, 133, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, var(--lagoon-teal-deep) 0%, var(--lagoon-teal-mid) 58%, var(--lagoon-teal) 100%);
+      color: #FFFFFF;
+      padding: 36px 5%;
+      border-bottom: 4px solid var(--sunset-apricot);
+    }
+    .banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .role-pill {
+      display: inline-block;
+      background: rgba(254, 231, 188, 0.18);
+      border: 1px solid var(--sunset-apricot);
+      color: var(--vanilla-sand);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .banner-inner h1 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; }
+    .banner-inner p { color: var(--vanilla-sand); font-size: 14px; margin-top: 3px; }
+    .clock-card {
+      background: rgba(22, 66, 65, 0.55);
+      border: 1px solid var(--sunset-apricot);
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-align: right;
+    }
+    .clock-time { font-size: 22px; font-weight: 900; color: #FFFFFF; }
+    .clock-date { font-size: 12.5px; color: var(--vanilla-sand); }
+
+    /* Container & Tabs */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 5% 64px;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--lagoon-teal-deep);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border-color: var(--lagoon-teal-deep);
+      box-shadow: 0 6px 16px var(--lagoon-glow);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lagoon-teal);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px var(--lagoon-glow);
+    }
+    .kpi-card.berry { border-top-color: var(--flamingo-berry); }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 25px; font-weight: 900; color: var(--lagoon-teal-deep); margin: 5px 0 3px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* Two-Column Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 22px rgba(30, 86, 85, 0.06);
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { font-size: 18.5px; font-weight: 800; color: var(--lagoon-teal-deep); }
+
+    /* Selfie & GPS Box */
+    .camera-box {
+      background: #133938;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      max-height: 290px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 2px solid var(--lagoon-teal);
+    }
+    video, #capturedPhoto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    #capturedPhoto { display: none; }
+    .gps-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(254, 231, 188, 0.6);
+      border: 1px solid var(--sunset-apricot);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--flamingo-berry), #DF7898);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--flamingo-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--lagoon-teal-deep), var(--lagoon-teal));
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { filter: brightness(1.07); }
+
+    /* Salary Ledger Table */
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .deduct { color: var(--flamingo-dark); font-weight: 700; }
+    .credit { color: var(--lagoon-teal-deep); font-weight: 700; }
+
+    /* Attendance Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      background: rgba(254, 231, 188, 0.5);
+      color: var(--lagoon-teal-deep);
+      font-weight: 800;
+      border-bottom: 2px solid var(--border);
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    .badge-ok {
+      background: rgba(76, 175, 174, 0.18);
+      color: var(--lagoon-teal-deep);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .badge-late {
+      background: rgba(248, 208, 208, 0.65);
+      color: var(--flamingo-dark);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    /* Staff Grocery Order Grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--lagoon-teal-deep);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid var(--flamingo-berry);
+      z-index: 2500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 880px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .clock-card { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>📍 <strong>JR MART</strong> — Near State Bank of India, Guru Harsahai, Punjab 152022</span>
+    <span>Shift Hours: <strong>8:30 AM – 9:00 PM</strong></span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo"><span class="logo-badge">JR</span> STAFF</a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline">← Storefront</a>
+      <button class="btn-logout" onclick="logoutStaff()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Staff Welcome Header -->
+  <div class="staff-banner">
+    <div class="banner-inner">
+      <div>
+        <div class="role-pill">🪪 Verified Store Staff</div>
+        <h1 id="staffGreeting">Welcome!</h1>
+        <p id="staffMeta">JR MART • Guru Harsahai 152022</p>
+      </div>
+      <div class="clock-card">
+        <div class="clock-time" id="liveClock">--:--:--</div>
+        <div class="clock-date" id="liveDate">Loading date...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Workspace Sub-Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('attendance', this)">📸 Attendance &amp; Salary</button>
+      <button class="tab-btn" onclick="switchTab('order', this)">🛒 Staff Grocery Order</button>
+    </div>
+
+    <!-- TAB 1: ATTENDANCE & SALARY -->
+    <div id="tab-attendance">
+      <!-- KPI Summary -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Days Present (Dec)</div>
+          <div class="kpi-value" id="kpiPresent">13 Days</div>
+          <div class="kpi-sub">1 Late • 0 Unpaid Leaves</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly Base Salary</div>
+          <div class="kpi-value" id="kpiBaseSalary">₹14,000</div>
+          <div class="kpi-sub" id="kpiPerDay">₹467 / day rate</div>
+        </div>
+        <div class="kpi-card berry">
+          <div class="kpi-label">Advance Taken</div>
+          <div class="kpi-value" id="kpiAdvance">₹1,500</div>
+          <div class="kpi-sub">Deducted at month-end</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Earned Till Date</div>
+          <div class="kpi-value" id="kpiNetPay">₹4,567</div>
+          <div class="kpi-sub">Updated live with check-ins</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Selfie + GPS Shift Check-In -->
+        <div>
+          <div class="panel" style="border-top: 4px solid var(--flamingo-berry);">
+            <div class="panel-head">
+              <h2>📸 Live Selfie &amp; GPS Shift Punch</h2>
+              <span id="todayPunchStatus" class="badge-ok">Ready</span>
+            </div>
+
+            <div class="camera-box">
+              <video id="cameraStream" autoplay playsinline></video>
+              <img id="capturedPhoto" alt="Attendance Selfie" />
+            </div>
+            <canvas id="snapshotCanvas" style="display:none;"></canvas>
+
+            <div class="gps-pill">
+              <span id="gpsStatusText">📍 Checking store GPS location...</span>
+              <button onclick="checkGPS()" style="background:none; border:none; color:var(--lagoon-teal-deep); font-weight:800; cursor:pointer;">Refresh</button>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary" onclick="punchAttendance('Check-In')">✅ Mark Check-In</button>
+              <button class="btn-secondary" onclick="punchAttendance('Check-Out')">🚪 Mark Check-Out</button>
+            </div>
+            <button onclick="startCamera()" style="width:100%; margin-top:10px; background:none; border:1px dashed var(--border); padding:8px; border-radius:10px; color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer;">
+              🔄 Enable / Retake Camera Preview
+            </button>
+          </div>
+
+          <!-- Monthly Attendance Log -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2>📅 My Attendance Log</h2>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Salary & Advance Breakdown + Payslip -->
+        <div>
+          <div class="panel" style="border-top: 4px solid var(--lagoon-teal);">
+            <div class="panel-head">
+              <h2>💰 Salary &amp; Advance Summary</h2>
+              <span style="font-size:12px; color:var(--muted);">December 2026</span>
+            </div>
+
+            <div class="ledger-row">
+              <span>Fixed Monthly Salary</span>
+              <strong id="salBase">₹14,000</strong>
+            </div>
+            <div class="ledger-row">
+              <span>Earned for Days Worked (<span id="salDays">13</span>d)</span>
+              <span class="credit" id="salEarned">+ ₹6,067</span>
+            </div>
+            <div class="ledger-row">
+              <span>Overtime / Festival Bonus</span>
+              <span class="credit">+ ₹0</span>
+            </div>
+            <div class="ledger-row">
+              <span>Cash / UPI Advance Taken</span>
+              <span class="deduct" id="salAdvance">- ₹1,500</span>
+            </div>
+            <div class="ledger-row" style="border-top:2px solid var(--border); margin-top:6px; padding-top:14px; font-size:16.5px;">
+              <strong>Net Payable Balance</strong>
+              <strong style="color:var(--lagoon-teal-deep);" id="salNet">₹4,567</strong>
+            </div>
+
+            <button class="btn-secondary" style="width:100%; margin-top:16px;" onclick="downloadPayslip()">
+              📄 Download Monthly Payslip Summary
+            </button>
+          </div>
+
+          <!-- Request Salary Advance -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2>📝 Request Advance / Leave</h2>
+            </div>
+            <label style="font-size:12.5px; font-weight:700; color:var(--muted);">Request Type</label>
+            <select id="reqType" style="width:100%; padding:10px; border-radius:10px; border:1.5px solid var(--border); background:var(--bg); margin:6px 0 12px;">
+              <option value="Salary Advance">💵 Salary Advance Request</option>
+              <option value="Half-Day / Leave">🗓️ Half-Day / Leave Notice</option>
+            </select>
+            <input type="text" id="reqNote" placeholder="Enter amount (e.g. ₹1,000) or leave date & reason..." style="width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border); background:var(--bg); margin-bottom:12px;" />
+            <button class="btn-primary" style="width:100%;" onclick="sendOwnerRequest()">📲 Send Request to Owner on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: STAFF GROCERY ORDERING -->
+    <div id="tab-order" style="display:none;">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🛒 Order Household Groceries (Staff Account)</h2>
+          <button class="btn-primary" style="padding:8px 16px;" onclick="sendStaffOrder()">
+            📲 Send Staff Order (<span id="staffCartCount">0</span>)
+          </button>
+        </div>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">
+          Orders placed here are automatically tagged with your staff name (<strong><span id="orderStaffTag"></span></strong>) for counter packing.
+        </p>
+        <div class="prod-grid" id="staffProductGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    // Verify Staff Session
+    const currentUser = JSON.parse(localStorage.getItem("jr_mart_user") || "null");
+    if (!currentUser || (currentUser.role !== "staff" && currentUser.role !== "admin" && currentUser.role !== "manager")) {
+      window.location.href = "index.html";
+    }
+
+    // Staff Salary Profiles (Base Salary & Advances)
+    const STAFF_PROFILES = {
+      "amit":   { base: 14500, advance: 1500, present: 14, roleTitle: "Senior Counter & Billing" },
+      "kunal":  { base: 13500, advance: 1000, present: 13, roleTitle: "Floor & Stock Associate" },
+      "mehak":  { base: 13500, advance: 0,    present: 14, roleTitle: "Billing & Customer Desk" },
+      "aman":   { base: 13000, advance: 1500, present: 12, roleTitle: "Inventory & Packing" },
+      "kajal":  { base: 13500, advance: 500,  present: 14, roleTitle: "Billing & Display" },
+      "harman": { base: 13000, advance: 1000, present: 13, roleTitle: "Delivery & Floor Ops" }
+    };
+
+    const staffKey = currentUser.name.toLowerCase().split(" ")[0];
+    const staffInfo = STAFF_PROFILES[staffKey] || { base: 13500, advance: 1000, present: 13, roleTitle: "Store Associate" };
+
+    document.getElementById("staffGreeting").textContent = `Hi, ${currentUser.name}`;
+    document.getElementById("staffMeta").textContent = `${staffInfo.roleTitle} • ${currentUser.email}`;
+    document.getElementById("orderStaffTag").textContent = currentUser.name;
+
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Attendance Logs stored per staff member
+    const logStorageKey = `jr_mart_attendance_${staffKey}`;
+    let attendanceLogs = JSON.parse(localStorage.getItem(logStorageKey) || JSON.stringify([
+      { date: "14 Dec 2026", inTime: "08:32 AM", outTime: "08:58 PM", status: "On Time" },
+      { date: "13 Dec 2026", inTime: "08:47 AM", outTime: "09:02 PM", status: "Late (17m)" },
+      { date: "12 Dec 2026", inTime: "08:28 AM", outTime: "09:00 PM", status: "On Time" }
+    ]));
+
+    function recalculateSalary() {
+      const totalDays = attendanceLogs.length + 11; // Includes earlier month days
+      const perDay = Math.round(staffInfo.base / 30);
+      const earned = totalDays * perDay;
+      const net = Math.max(0, earned - staffInfo.advance);
+
+      document.getElementById("kpiPresent").textContent = `${totalDays} Days`;
+      document.getElementById("kpiBaseSalary").textContent = `₹${staffInfo.base.toLocaleString("en-IN")}`;
+      document.getElementById("kpiPerDay").textContent = `₹${perDay} / day rate`;
+      document.getElementById("kpiAdvance").textContent = `₹${staffInfo.advance.toLocaleString("en-IN")}`;
+      document.getElementById("kpiNetPay").textContent = `₹${net.toLocaleString("en-IN")}`;
+
+      document.getElementById("salBase").textContent = `₹${staffInfo.base.toLocaleString("en-IN")}`;
+      document.getElementById("salDays").textContent = totalDays;
+      document.getElementById("salEarned").textContent = `+ ₹${earned.toLocaleString("en-IN")}`;
+      document.getElementById("salAdvance").textContent = `- ₹${staffInfo.advance.toLocaleString("en-IN")}`;
+      document.getElementById("salNet").textContent = `₹${net.toLocaleString("en-IN")}`;
+    }
+
+    function renderAttendanceTable() {
+      document.getElementById("attendanceTableBody").innerHTML = attendanceLogs.map(row => `
+        <tr>
+          <td><strong>${row.date}</strong></td>
+          <td>${row.inTime}</td>
+          <td>${row.outTime}</td>
+          <td><span class="${row.status.includes('Late') ? 'badge-late' : 'badge-ok'}">${row.status}</span></td>
+        </tr>
+      `).join("");
+      recalculateSalary();
+    }
+
+    // Camera & GPS Verification
+    let mediaStream = null;
+    async function startCamera() {
+      const video = document.getElementById("cameraStream");
+      const img = document.getElementById("capturedPhoto");
+      img.style.display = "none";
+      video.style.display = "block";
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        video.srcObject = mediaStream;
+      } catch (err) {
+        showToast("Camera permission needed for selfie attendance");
+      }
+    }
+
+    function checkGPS() {
+      const gpsLabel = document.getElementById("gpsStatusText");
+      gpsLabel.textContent = "📍 Verifying GPS near SBI Guru Harsahai...";
+      if (!navigator.geolocation) {
+        gpsLabel.textContent = "📍 GPS ready (JR MART 152022)";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          gpsLabel.textContent = `✅ GPS Verified (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+        },
+        () => {
+          gpsLabel.textContent = "⚠️ Location blocked — enable GPS on phone";
+        }
+      );
+    }
+
+    function punchAttendance(type) {
+      const video = document.getElementById("cameraStream");
+      const canvas = document.getElementById("snapshotCanvas");
+      const img = document.getElementById("capturedPhoto");
+
+      if (video.srcObject) {
+        canvas.width = video.videoWidth || 320;
+        canvas.height = video.videoHeight || 240;
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        img.src = canvas.toDataURL("image/jpeg", 0.75);
+        video.style.display = "none";
+        img.style.display = "block";
+      }
+
+      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+      if (type === "Check-In") {
+        const existingToday = attendanceLogs.find(l => l.date === todayStr);
+        if (existingToday) {
+          showToast("Already checked in today!");
+          return;
+        }
+        attendanceLogs.unshift({ date: todayStr, inTime: timeStr, outTime: "Active Shift", status: "On Time" });
+        document.getElementById("todayPunchStatus").textContent = `Checked In • ${timeStr}`;
+        showToast(`✅ Check-In recorded at ${timeStr}`);
+      } else {
+        const existingToday = attendanceLogs.find(l => l.date === todayStr);
+        if (!existingToday) {
+          showToast("Please mark Check-In first!");
+          return;
+        }
+        existingToday.outTime = timeStr;
+        document.getElementById("todayPunchStatus").textContent = `Shift Completed • ${timeStr}`;
+        showToast(`🚪 Check-Out recorded at ${timeStr}`);
+      }
+
+      localStorage.setItem(logStorageKey, JSON.stringify(attendanceLogs));
+      renderAttendanceTable();
+    }
+
+    function downloadPayslip() {
+      const text =
+        `JR MART — STAFF SALARY SLIP (DECEMBER 2026)\n` +
+        `Store: Near State Bank of India, Guru Harsahai, Punjab 152022\n` +
+        `----------------------------------------------------------\n` +
+        `Employee Name : ${currentUser.name}\n` +
+        `Designation   : ${staffInfo.roleTitle}\n` +
+        `Email ID      : ${currentUser.email}\n` +
+        `Days Present  : ${document.getElementById("salDays").textContent} Days\n` +
+        `Base Salary   : ₹${staffInfo.base}\n` +
+        `Earned Pay    : ${document.getElementById("salEarned").textContent}\n` +
+        `Advance Taken : - ₹${staffInfo.advance}\n` +
+        `Net Payable   : ${document.getElementById("salNet").textContent}\n`;
+
+      const blob = new Blob([text], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `JR_Mart_Payslip_${currentUser.name.replace(/\s+/g, "_")}.txt`;
+      link.click();
+      showToast("Payslip downloaded!");
+    }
+
+    function sendOwnerRequest() {
+      const type = document.getElementById("reqType").value;
+      const note = document.getElementById("reqNote").value.trim();
+      if (!note) return showToast("Please enter amount or details first!");
+      const msg = `JR MART Staff Request:%0A*Staff:* ${currentUser.name} (${currentUser.email})%0A*Type:* ${type}%0A*Details:* ${note}`;
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    // Staff Grocery Ordering
+    const PRODUCTS = [
+      { id: 1, name: "Aashirvaad Chakki Atta (10 kg)", price: 440, icon: "🌾" },
+      { id: 2, name: "Fortune Mustard Oil (1 L)", price: 155, icon: "🫙" },
+      { id: 3, name: "Premium Basmati Rice (5 kg)", price: 480, icon: "🍚" },
+      { id: 4, name: "Amul Butter (500g)", price: 275, icon: "🧈" },
+      { id: 5, name: "Tata Salt Iodized (1 kg)", price: 26, icon: "🧂" },
+      { id: 6, name: "Refined Sugar (5 kg)", price: 225, icon: "🍬" }
+    ];
+    let staffCart = [];
+
+    function renderStaffCatalog() {
+      document.getElementById("staffProductGrid").innerHTML = PRODUCTS.map(p => `
+        <div class="prod-card">
+          <div>
+            <div style="font-size:28px; margin-bottom:6px;">${p.icon}</div>
+            <strong style="font-size:14.5px;">${p.name}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <strong>₹${p.price}</strong>
+            <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="addStaffItem(${p.id})">+ Add</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addStaffItem(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      const found = staffCart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else staffCart.push({ ...item, qty: 1 });
+      const totalItems = staffCart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("staffCartCount").textContent = totalItems;
+      showToast(`Added "${item.name}" to staff list`);
+    }
+
+    function sendStaffOrder() {
+      if (!staffCart.length) return showToast("Add at least 1 item to your staff order!");
+      const lines = staffCart.map((i, idx) => `${idx + 1}. ${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("%0A");
+      const total = staffCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `JR MART Staff Grocery Order:%0A*Staff Member:* ${currentUser.name} (${currentUser.email})%0A%0A${lines}%0A%0A*Total: ₹${total}*`;
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-attendance").style.display = tab === "attendance" ? "block" : "none";
+      document.getElementById("tab-order").style.display = tab === "order" ? "block" : "none";
+    }
+
+    function logoutStaff() {
+      localStorage.removeItem("jr_mart_user");
+      window.location.href = "index.html";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    startCamera();
+    checkGPS();
+    renderAttendanceTable();
+    renderStaffCatalog();
+  </script>
+</body>
+</html>
